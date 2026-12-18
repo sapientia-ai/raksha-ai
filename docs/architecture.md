@@ -4,10 +4,11 @@
 
 ```mermaid
 flowchart TB
-    UI["Streamlit app (app.py, 127.0.0.1)<br/>Chat, Findings + report, Mappings, Red team results, Remediation, Settings"]
+    UI["Streamlit app (app.py, 127.0.0.1)<br/>Dashboard, Chat, Findings + report, Mappings, Red team results, Remediation, Settings"]
     subgraph Agent["Raksha agent: LangGraph (agent.py)"]
         A["agent node<br/>LLM tool calling or rule router"] -->|tool call| G{"sensitive tool?"}
-        G -->|yes| AP["approve node<br/>interrupt()"]
+        G -->|remediation without a fix| D["draft node<br/>LLM suggests the fix"] --> AP
+        G -->|yes| AP["approve node<br/>interrupt(), fix editable"]
         G -->|no| T["tools node"]
         AP -->|approved| T
         AP -->|rejected| A
@@ -37,7 +38,7 @@ flowchart TB
 
 1. The user types in the chat; the sidebar target is passed along. Streamlit calls `run_turn(message, thread_id, target)`.
 2. The **agent** node answers directly or calls a tool. With an LLM this is native tool calling; in mock mode, or if the LLM call fails, a rule-based router decides.
-3. `run_redteam` and `create_remediation` go to the **approve** node, which pauses the graph with `interrupt()` until the user clicks Approve or Reject. Other tools run straight away.
+3. A `create_remediation` call without a fix first goes to the **draft** node, where the LLM writes a finding-specific fix (rule template in mock mode or on failure). `run_redteam` and `create_remediation` then go to the **approve** node, where the fix can be edited, which pauses the graph with `interrupt()` until the user clicks Approve or Reject. Other tools run straight away.
 4. Tools run in the MCP server process. Tracing stays in the app process, because LangSmith inside the stdio server stalled tool calls that used the LLM.
 5. The agent reports the result. On Ollama (small context) the report is the deterministic rule summary of the tool output, so a small model cannot misquote findings; larger models write the reply themselves.
 6. State is saved in `checkpoints.db` per thread, so the conversation survives a restart.

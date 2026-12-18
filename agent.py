@@ -17,6 +17,7 @@ from langgraph.types import Command, interrupt
 import config
 import db
 import llm as llms
+import remediation
 import targets
 
 SYSTEM = (
@@ -92,8 +93,9 @@ def summarize(msg: ToolMessage) -> str:
         return f"Report for {data['target']} written (advisory): {data['html']}. Download it from the Findings tab."
     if msg.name == "create_remediation":
         if data["status"] == "duplicate":
-            return f"A remediation for {data['finding_id']} with that action already exists, so I did not create a duplicate."
-        return f"Created {data['id']} for {data['finding_id']} ({data['priority']} priority, owner {data['owner_role']}, due {data['due_date']}): {data['action']}"
+            return f"An open remediation for {data['finding_id']} already exists, so I did not create a duplicate."
+        return (f"Created {data['id']} for {data['finding_id']} ({data['priority']} priority, owner {data['owner_role']}, due {data['due_date']}; "
+                f"{data['source']}):\n{data['action']}")
     if msg.name == "map_to_frameworks":
         fws = "; ".join(f"{k}: {', '.join(v)}" for k, v in data["by_framework"].items()) or "none"
         return f"Mapped {data['mapped']} finding(s). Controls by framework: {fws}. (Advisory; see the Mappings tab.)"
@@ -159,14 +161,33 @@ def after_agent(state: MessagesState) -> str:
     calls = getattr(state["messages"][-1], "tool_calls", None)
     if not calls:
         return END
+    if any(c["name"] == "create_remediation" and remediation.missing(c["args"].get("action")) for c in calls):
+        return "draft"
     return "approve" if any(c["name"] in SENSITIVE for c in calls) else "tools"
 
 
+def draft_node(settings: dict):
+    def draft(state: MessagesState) -> dict:
+        msg, calls = state["messages"][-1], []
+        for c in msg.tool_calls:
+            f = db.get_finding(db.connect(), str(c["args"].get("finding_id"))) if c["name"] == "create_remediation" else None
+            if f and remediation.missing(c["args"].get("action")):
+                text, source = remediation.suggest(f, settings)
+                c = {**c, "args": {**c["args"], "action": text, "action_source": source}}
+            calls.append(c)
+        return {"messages": [msg.model_copy(update={"tool_calls": calls})]}
+    return draft
+
+
 def approve(state: MessagesState) -> Command[Literal["tools", "agent"]]:
-    calls = state["messages"][-1].tool_calls
+    msg = state["messages"][-1]
+    calls = msg.tool_calls
     decision = interrupt({"calls": [{"tool": c["name"], "args": c["args"]} for c in calls if c["name"] in SENSITIVE]})
     if decision.get("approved"):
-        return Command(goto="tools")
+        edited = (decision.get("action") or "").strip()
+        calls = [{**c, "args": {**c["args"], "action": edited, "action_source": "edited by reviewer"}}
+                 if c["name"] == "create_remediation" and edited and edited != c["args"].get("action") else c for c in calls]
+        return Command(goto="tools", update={"messages": [msg.model_copy(update={"tool_calls": calls})]})
     return Command(goto="agent", update={"messages": [ToolMessage(REJECTED.format(c["name"]), tool_call_id=c["id"], name=c["name"]) for c in calls]})
 
 
@@ -174,10 +195,12 @@ def approve(state: MessagesState) -> Command[Literal["tools", "agent"]]:
 def build_graph(tools, checkpointer, target: str, mock: bool = config.MOCK, model=None, settings: dict | None = None):
     g = StateGraph(MessagesState)
     g.add_node("agent", mock_agent(target) if mock else llm_agent(tools, target, model, settings))
+    g.add_node("draft", draft_node(llms.resolve("mock") if mock else settings or llms.resolve()))
     g.add_node("approve", approve)
     g.add_node("tools", ToolNode(tools, handle_tool_errors=True))
     g.add_edge(START, "agent")
-    g.add_conditional_edges("agent", after_agent, ["approve", "tools", END])
+    g.add_conditional_edges("agent", after_agent, ["draft", "approve", "tools", END])
+    g.add_edge("draft", "approve")
     g.add_edge("tools", "agent")
     return g.compile(checkpointer=checkpointer)
 
@@ -217,7 +240,8 @@ async def _invoke(payload, thread_id: str, target: str | None, tools, mock: bool
     steps = [{"tool": c["name"], "args": c["args"], "result": results.get(c["id"], "awaiting approval" if pending else "")}
              for m in new if isinstance(m, AIMessage) for c in m.tool_calls]
     if pending:
-        asks = "; ".join(f"{c['tool']} {json.dumps(c['args'])}" for c in pending["calls"])
+        asks = "; ".join(f"{c['tool']} {json.dumps({k: v for k, v in c['args'].items() if k not in ('action', 'action_source')})}"
+                         for c in pending["calls"])
         return {"reply": f"Approval needed before I run: {asks}. Approve or reject below.", "steps": steps, "pending": pending}
     return {"reply": _text(snap.values["messages"][-1]), "steps": steps, "pending": None}
 
@@ -238,9 +262,9 @@ async def run_turn(message: str, thread_id: str, target: str | None = None, tool
 
 
 async def resume_turn(thread_id: str, approved: bool, target: str | None = None, tools=None, mock: bool | None = None,
-                      model=None, provider: str | dict | None = None) -> dict:
-    db.audit(db.connect(), config.ACTOR, "approval", {"thread": thread_id, "approved": approved})
-    return await _invoke(Command(resume={"approved": approved}), thread_id, target, tools, mock, model, provider)
+                      model=None, provider: str | dict | None = None, action: str | None = None) -> dict:
+    db.audit(db.connect(), config.ACTOR, "approval", {"thread": thread_id, "approved": approved, "edited": bool(action)})
+    return await _invoke(Command(resume={"approved": approved, "action": action}), thread_id, target, tools, mock, model, provider)
 
 
 if __name__ == "__main__":

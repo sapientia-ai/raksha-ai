@@ -11,6 +11,7 @@ from pydantic import ValidationError
 import config
 import db
 import redteam
+import remediation
 import report
 import tools_server as tools
 from schemas import Finding, Review, Status, Target
@@ -288,3 +289,52 @@ def test_llm_summary_with_wrong_numbers_falls_back(monkeypatch):
     monkeypatch.setattr(report.llms, "chat_model", lambda *a, **k: type("M", (), {"invoke": lambda self, p: reply})())
     out = report.summary("vulnus", ROWS, {"provider": "ollama", "model": "m", "base_url": "http://127.0.0.1:11434/v1", "api_key": "", "temperature": None})
     assert out["text"].startswith("10 finding(s) for vulnus: 4 Critical, 6 High") and "did not match" in out["source"]
+
+
+# --- AI-suggested remediation ---
+class FakeLLM:
+    def __init__(self, text):
+        self.text, self.prompts = text, []
+
+    def invoke(self, prompt):
+        self.prompts.append(prompt)
+        return type("R", (), {"content": self.text})()
+
+
+OLLAMA = {"provider": "ollama", "model": "m", "base_url": "http://127.0.0.1:11434/v1", "api_key": "", "temperature": None}
+
+
+def test_suggestion_uses_finding_context_and_masks_secrets(monkeypatch):
+    f = secret_finding(db.connect())
+    fake = FakeLLM("1. Move the key to an environment variable.\n2. Rotate it.\nVerify: rescan shows no hard-coded key.")
+    monkeypatch.setattr(remediation.llms, "chat_model", lambda *a, **k: fake)
+    text, source = remediation.suggest(f, OLLAMA)
+    assert source == remediation.AI and text.startswith("1. Move the key")
+    assert "FAKE-KEY-DO-NOT-USE-1234" not in fake.prompts[0] and "<SECRET>" in fake.prompts[0] and "CANARY-VX-7731" not in fake.prompts[0] and "LLM02:2025" in fake.prompts[0]
+
+
+def test_suggestion_falls_back_to_rule_template(monkeypatch):
+    f = secret_finding(db.connect())
+    assert remediation.suggest(f, {"provider": "mock"}) == (remediation.rule_action(f), remediation.RULE)
+    monkeypatch.setattr(remediation.llms, "chat_model", lambda *a, **k: (_ for _ in ()).throw(ConnectionError("down")))
+    assert remediation.suggest(f, OLLAMA)[1] == remediation.RULE
+
+
+def test_one_open_remediation_per_finding():
+    conn = db.connect()
+    f = secret_finding(conn)
+    first = tools.create_remediation(f.id, "Use a secrets store", action_source=remediation.AI)
+    assert first["source"] == remediation.AI
+    assert tools.create_remediation(f.id, "A different wording")["status"] == "duplicate"
+    db.set_remediation_status(conn, first["id"], "done")
+    assert tools.create_remediation(f.id, "A different wording")["status"] == "created"
+
+
+# --- Dashboard ---
+def test_dashboard_data():
+    import dashboard
+    conn = db.connect()
+    secret_finding(conn)
+    d = dashboard.data(conn, "vulnus")
+    assert len(d["rows"]) == 2 and set(d["rows"].band) == {"Critical", "High"}
+    assert {"OWASP LLM", "OWASP Agentic"} <= set(d["controls"].framework) and d["latest"] == [] and d["rems"] == []

@@ -30,3 +30,14 @@ def test_llm_picks_tool(message, tool):
     first = out["steps"][0]["tool"] if out["steps"] else None
     assert "LLM unavailable" not in out["reply"] and first == tool
     assert bool(out["pending"]) == (tool == "run_redteam")
+
+
+def test_llm_suggests_specific_fix():
+    import db
+    import llm
+    import remediation
+    import tools_server
+    tools_server.scan_code("vulnus")
+    f = next(x for x in db.list_findings(db.connect()) if x.title == "Hard-coded API key or secret")
+    text, source = remediation.suggest(f, llm.resolve("ollama"))
+    assert source == remediation.AI and "verify" in text.lower()

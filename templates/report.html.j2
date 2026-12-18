@@ -48,8 +48,8 @@
 
 <h2>Remediation plan</h2>
 {% if remediation %}
-<table><tr><th>ID</th><th>Finding</th><th>Action</th><th>Priority</th><th>Owner</th><th>Due</th><th>Verification</th><th>Status</th></tr>
-{% for r in remediation %}<tr><td>{{ r.id }}</td><td><code>{{ r.finding_id }}</code></td><td>{{ r.action }}</td><td>{{ r.priority }}</td><td>{{ r.owner_role }}</td><td>{{ r.due_date or "–" }}</td><td>{{ r.verification_method }}</td><td>{{ r.status }}</td></tr>{% endfor %}
+<table><tr><th>ID</th><th>Finding</th><th>Action</th><th>Source</th><th>Priority</th><th>Owner</th><th>Due</th><th>Verification</th><th>Status</th></tr>
+{% for r in remediation %}<tr><td>{{ r.id }}</td><td><code>{{ r.finding_id }}</code></td><td style="white-space:pre-line">{{ r.action }}</td><td>{{ r.source }}</td><td>{{ r.priority }}</td><td>{{ r.owner_role }}</td><td>{{ r.due_date or "–" }}</td><td>{{ r.verification_method }}</td><td>{{ r.status }}</td></tr>{% endfor %}
 </table>
 {% else %}<p>No remediation items yet.</p>{% endif %}
 

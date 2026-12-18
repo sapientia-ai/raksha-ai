@@ -10,6 +10,7 @@ import agent
 import config
 import db
 import llm
+import remediation
 import tools_server
 
 CALLS: list[str] = []
@@ -202,3 +203,26 @@ def test_small_local_model_reports_tool_results_with_rule_summary():
     model = FakeModel(reply=[call, AIMessage("made-up findings")])
     out = asyncio.run(agent.run_turn("show findings", "o1", "vulnus", tools=TOOLS, mock=False, model=model, provider="ollama"))
     assert out["reply"].startswith("Stored findings") and model.reply == [AIMessage("made-up findings")]
+
+
+# --- Remediation draft and edited approval ---
+def test_remediation_draft_shown_for_approval_and_edit_is_used():
+    seen = []
+
+    def create_remediation(finding_id: str, action: str | None = None, action_source: str = "agent") -> str:
+        """Fake remediation."""
+        seen.append((action, action_source))
+        return json.dumps({"status": "created", "id": "REM-001", "finding_id": finding_id, "priority": "high", "owner_role": "developer",
+                           "due_date": "2027-01-01", "source": action_source, "action": action})
+    tool_ = StructuredTool.from_function(create_remediation)
+    tools_server.scan_code("vulnus")
+    fid = next(f.id for f in db.list_findings(db.connect()) if f.title == "Hard-coded API key or secret")
+
+    async def go():
+        first = await agent.run_turn(f"create remediation for {fid}", "r1", tools=[tool_], mock=True)
+        assert remediation.missing("None") and not remediation.missing("Rotate the key and load it from a vault.")
+        args = first["pending"]["calls"][0]["args"]
+        assert args["action_source"] == "rule template" and "secrets store" in args["action"]
+        return await agent.resume_turn("r1", True, tools=[tool_], mock=True, action="Rotate the key and load it from the vault.")
+    out = asyncio.run(go())
+    assert seen == [("Rotate the key and load it from the vault.", "edited by reviewer")] and "edited by reviewer" in out["reply"]

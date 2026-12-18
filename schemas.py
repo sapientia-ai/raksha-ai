@@ -115,6 +115,7 @@ class RiskScore(BaseModel):
 class Remediation(BaseModel):
     finding_id: str
     action: str
+    source: str = "rule template"
     priority: Literal["low", "medium", "high", "critical"] = "medium"
     owner_role: str = "developer"
     due_date: date | None = None

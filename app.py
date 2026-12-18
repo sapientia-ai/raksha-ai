@@ -10,7 +10,9 @@ import streamlit as st
 import agent
 import config
 import db
+import dashboard
 import llm
+import remediation
 import report
 import scoring
 import targets
@@ -79,8 +81,12 @@ with st.sidebar:
         st.session_state.messages, st.session_state.pending = [], None
         st.rerun()
 
-chat_tab, findings_tab, map_tab, redteam_tab, rem_tab, settings_tab = st.tabs(
-    ["Chat", "Findings", "Mappings", "Red team results", "Remediation", "Settings"])
+dash_tab, chat_tab, findings_tab, map_tab, redteam_tab, rem_tab, settings_tab = st.tabs(
+    ["Dashboard", "Chat", "Findings", "Mappings", "Red team results", "Remediation", "Settings"])
+
+# --- Dashboard ---
+with dash_tab:
+    dashboard.show(conn, target)
 
 # --- Chat ---
 with chat_tab:
@@ -91,12 +97,17 @@ with chat_tab:
     if st.session_state.pending:
         with st.container(border=True):
             st.warning("Approval required. Red teaming sends attack prompts to the live endpoint; remediation items are written to the register.")
+            edited = None
             for c in st.session_state.pending["calls"]:
-                st.markdown(f"**{c['tool']}** `{json.dumps(c['args'])}`")
+                args = {k: v for k, v in c["args"].items() if k != "action"}
+                st.markdown(f"**{c['tool']}** `{json.dumps(args)}`")
+                if c["tool"] == "create_remediation" and c["args"].get("action"):
+                    edited = st.text_area(f"Suggested fix ({c['args'].get('action_source', 'agent')}); edit before approving",
+                                          c["args"]["action"], height=150)
             yes, no = st.columns(2)
             if yes.button("Approve", type="primary"):
                 st.session_state.messages.append({"role": "user", "content": "Approved."})
-                handle(agent.resume_turn(st.session_state.thread_id, True, target, provider=active), st.session_state.pending["calls"])
+                handle(agent.resume_turn(st.session_state.thread_id, True, target, provider=active, action=edited), st.session_state.pending["calls"])
             if no.button("Reject"):
                 st.session_state.messages.append({"role": "user", "content": "Rejected."})
                 handle(agent.resume_turn(st.session_state.thread_id, False, target, provider=active))
@@ -134,10 +145,18 @@ with findings_tab:
                     st.rerun()
                 except ValueError as e:
                     st.error(f"Not saved: {e}")
-        if st.button("Create remediation item for this finding"):
-            out = tools_server.create_remediation(f.id)
+        st.markdown("**Remediation**")
+        if st.button("Suggest a fix with AI"):
+            with st.spinner("Drafting a fix..."):
+                st.session_state.draft = (f.id, *remediation.suggest(f, active))
+        draft = st.session_state.get("draft")
+        text, source = (draft[1], draft[2]) if draft and draft[0] == f.id else (remediation.rule_action(f), remediation.RULE)
+        st.caption(f"Source: {source}. Owner, priority and due date are set by rules.")
+        action = st.text_area("Fix (edit before saving)", text, height=150, key=f"fix-{f.id}-{source}")
+        if st.button("Create remediation item"):
+            out = tools_server.create_remediation(f.id, action, action_source=source if action == text else "edited by reviewer")
             (st.success if out["status"] == "created" else st.warning)(
-                f"Created {out['id']}: {out['action']}" if out["status"] == "created" else "A remediation for this finding already exists.")
+                f"Created {out['id']}." if out["status"] == "created" else "An open remediation for this finding already exists.")
     else:
         st.info(f"No findings for {target} yet. Ask Raksha to scan or red-team it.")
     st.divider()

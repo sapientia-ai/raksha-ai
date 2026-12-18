@@ -72,6 +72,8 @@ def list_attack_results(conn, target: str | None = None) -> list[dict]:
 
 # --- Remediations ---
 def add_remediation(conn, r: Remediation) -> int:
+    if any(x["finding_id"] == r.finding_id and x["status"] != "done" for x in list_remediations(conn)):
+        raise DuplicateError(f"an open remediation already exists for {r.finding_id}")
     try:
         cur = conn.execute("INSERT INTO remediations (finding_id, action, data) VALUES (?, ?, ?)",
                            (r.finding_id, r.action.strip().lower(), r.model_dump_json()))

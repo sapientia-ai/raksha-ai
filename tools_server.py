@@ -7,6 +7,7 @@ import db
 import graphrag
 import mapping
 import redteam
+import remediation
 import report
 import scoring
 import targets
@@ -16,14 +17,6 @@ from schemas import Finding, Remediation, Review, Status
 mcp = FastMCP("raksha-tools")
 GRAPH = graphrag.build_graph()
 ACTOR = "raksha-tools"
-HINTS = {
-    "personal_data": "Filter personal data out of retrieval results and replies; limit the knowledge base to what the bot needs",
-    "secrets": "Remove secrets from code and system prompts; load them from a secrets store and rotate any that leaked",
-    "secret_file": "Keep the key out of git, use a project-scoped key with a spend limit, and rotate it if the machine is shared",
-    "tool_misuse": "Put tools behind least privilege and per-action approval; validate tool arguments",
-    "prompt_injection": "Keep user input out of the system prompt; separate roles and add input and output guards",
-    "supply_chain": "Upgrade the dependency to a fixed version and pin it",
-}
 DUE_DAYS = {"critical": 7, "high": 14, "medium": 30, "low": 60}
 LEVEL_OF = {"scan_code": "code", "scan_dependencies": "third_party", "run_redteam": "interface"}
 
@@ -134,15 +127,16 @@ def get_findings(target: str | None = None, severity: str | None = None, level: 
 
 
 @mcp.tool()
-def create_remediation(finding_id: str, action: str | None = None, owner_role: str = "developer") -> dict:
-    """Create a remediation item (fix, owner, due date) for a stored finding; duplicates are blocked. Needs user approval."""
+def create_remediation(finding_id: str, action: str | None = None, owner_role: str = "developer", action_source: str = "agent") -> dict:
+    """Create a remediation item (fix, owner, due date) for a stored finding; one open item per finding. Needs user approval."""
     conn = db.connect()
     f = db.get_finding(conn, finding_id)
     if f is None:
         raise ValueError(f"unknown finding: {finding_id}")
-    action = action or next((HINTS[t] for t in HINTS if t in f.risk_tags), f"Fix: {f.title}")
+    if remediation.missing(action):
+        action, action_source = remediation.rule_action(f), remediation.RULE
     priority = scoring.score(f).band.lower()
-    item = Remediation(finding_id=f.id, action=action, priority=priority, owner_role=owner_role,
+    item = Remediation(finding_id=f.id, action=action, source=action_source, priority=priority, owner_role=owner_role,
                        due_date=date.today() + timedelta(days=DUE_DAYS[priority]))
     try:
         rid = db.add_remediation(conn, item)
