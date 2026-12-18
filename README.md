@@ -132,10 +132,36 @@ With the 4k-context model, its own write-up of a long tool result was cut off an
 
 ## Future enhancements
 
-- Add Python Code Audit (`codeaudit`) as a second SAST scanner alongside Bandit.
-- Multi-turn and tool-abuse probes; adapters for Garak or PyRIT.
-- Automatic framework-pack updates with a review step when OWASP or DPDP text changes.
-- Add the team's RAG app and the automotive investigation agent as targets.
+**Targets**
+- Team RAG app as the second built-in target: enable `rag-app` in `targets.yaml` and plant its own canary.
+- Automotive investigation agent as a target, with its own probe set (see Red teaming).
+- Target registration UI and governance questionnaire (EU AI Act class, DPDP applicability), brought back from Custos, so new targets don't need YAML edits.
+
+**Scanning (SAST, SCA)**
+- Python Code Audit (`codeaudit`) as a second SAST scanner alongside Bandit, with findings merged and de-duplicated.
+- AST or Semgrep-based checks instead of line regexes, to catch multi-line keys and prompts built with `+` or `.format`.
+- Non-Python targets: JavaScript/TypeScript and Java scanners (Semgrep, `npm audit`).
+
+**Red teaming (DAST)**
+- Classic web/HTTP checks: security headers, CORS, verbose errors, unauthenticated endpoints and rate limiting; add OWASP LLM09 and LLM10 (Unbounded Consumption) to the pack.
+- Multi-turn and adaptive attacks through Garak, PyRIT or Promptfoo adapters.
+- Domain probe sets, e.g. automotive: unsafe repair advice, indirect injection through public complaint data, case creation without confirmation.
+- Browser-driven targets via Playwright, for chat widgets that have no API.
+- A stronger (larger-model) LLM judge, still advisory alongside the rule judge.
+
+**Safety**
+- Enforce approval inside the MCP server too (signed approval token), so another MCP client cannot call `run_redteam` or `create_remediation` without approval.
+
+**Frameworks**
+- Bring back EU AI Act, NIST AI RMF with the GenAI Profile, MeitY and CERT-In packs (they exist in Custos); add ISO/IEC 42001 clause references.
+- Record pack versions in every report, and an `effective_from` date per control, so DPDP Rules count as in force automatically from 13 May 2027.
+- Automated framework updates: watch sources, diff, draft the pack update with the LLM as a pull request, human review, re-map stored findings, publish a what-changed report.
+- GraphRAG ranking that weights neighbours by shared risk tags.
+
+**Product**
+- CI integration: a GitHub Action that runs the scans on every push and fails on Critical findings.
+- Scheduled re-assessments, automatic retests and risk-over-time charts on the Dashboard.
+- Multi-user roles (developer, reviewer, approver), notifications, PostgreSQL and a hosted (SaaS) deployment.
 
 ## Demo
 
