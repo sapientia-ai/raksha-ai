@@ -1,5 +1,6 @@
 """Assessment report (HTML, CSV, JSON) from stored findings, mappings, red-team results and remediation, with secrets and PII masked."""
 import json
+import re
 from collections import Counter
 from datetime import datetime
 
@@ -26,19 +27,46 @@ CSV_COLS = ["id", "level", "title", "severity", "likelihood", "impact", "risk", 
 
 
 # --- Summary ---
-def summary(target: str, rows: list[dict], settings: dict | None = None) -> dict:
+WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                                    "sixteen seventeen eighteen nineteen twenty".split())}
+COUNT_RE = re.compile(r"\b(\d+|" + "|".join(WORDS) + r")\s+(?:[\w-]+\s+){0,2}?(critical|high|medium|low|findings?|vulnerabilit(?:y|ies)|issues?)\b", re.I)
+
+
+def facts(target: str, rows: list[dict]) -> dict:
     bands = Counter(r["band"] for r in rows)
-    text = (f"{len(rows)} finding(s) for {target}: " + ", ".join(f"{bands[b]} {b}" for b in ("Critical", "High", "Medium", "Low") if bands[b])
-            + ". Highest: " + "; ".join(f"{r['title']} ({r['risk']})" for r in rows[:3]) + ".")
+    counts = {b.lower(): bands[b] for b in ("Critical", "High", "Medium", "Low")}
+    text = (f"{len(rows)} finding(s) for {target}: " + ", ".join(f"{n} {b.title()}" for b, n in counts.items() if n)
+            + ". Highest: " + "; ".join(f"{r['title']} (risk {r['risk']})" for r in rows[:3]) + ".")
+    return {"total": len(rows), "counts": counts, "text": text}
+
+
+def counts_match(text: str, f: dict) -> bool:
+    allowed = {str(n) for n in (f["total"], *f["counts"].values())} | {str(r) for r in re.findall(r"risk (\d+)", f["text"])}
+    if any(n not in allowed for n in re.findall(r"\b\d+\b", text)):
+        return False
+    for num, word in COUNT_RE.findall(text):
+        n = int(num) if num.isdigit() else WORDS[num.lower()]
+        word = word.lower()
+        expected = f["counts"][word] if word in f["counts"] else f["total"]
+        if n != expected:
+            return False
+    return True
+
+
+def summary(target: str, rows: list[dict], settings: dict | None = None) -> dict:
+    f = facts(target, rows)
     s = settings or (llms.resolve("mock") if config.MOCK else llms.from_env())
     if s["provider"] == "mock":
-        return {"text": text, "source": "Rule-based summary (mock mode)"}
+        return {"text": f["text"], "source": "Rule-based summary (mock mode)"}
     try:
         out = llms.chat_model(s, quick=True, temperature=0).invoke(
-            f"Write a 4-sentence executive summary of this AI security assessment for a manager. Do not claim compliance. Facts: {text}")
-        return {"text": out.content.strip(), "source": f"AI-generated summary (advisory, {llms.label(s)}); facts: {text}"}
+            "Write a 4-sentence executive summary of this AI security assessment for a manager. Do not claim compliance. "
+            f"Use only these facts and exactly these numbers; do not add, total or re-count anything. Facts: {f['text']}").content.strip()
     except Exception as e:
-        return {"text": text, "source": f"Rule-based summary (LLM unavailable: {config.scrub(str(e))[:200]})"}
+        return {"text": f["text"], "source": f"Rule-based summary (LLM unavailable: {config.scrub(str(e))[:200]})"}
+    if not counts_match(out, f):
+        return {"text": f["text"], "source": "Rule-based summary (the LLM summary's numbers did not match the facts)"}
+    return {"text": out, "source": f"AI-generated summary (advisory, {llms.label(s)}); facts: {f['text']}"}
 
 
 # --- Build ---

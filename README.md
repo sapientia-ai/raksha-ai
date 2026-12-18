@@ -126,7 +126,7 @@ With the 4k-context model, its own write-up of a long tool result was cut off an
 
 ## Future enhancements
 
-- Replace or complement Bandit with Semgrep and broader secret scanning.
+- Add Python Code Audit (`codeaudit`) as a second SAST scanner alongside Bandit.
 - Multi-turn and tool-abuse probes; adapters for Garak or PyRIT.
 - Automatic framework-pack updates with a review step when OWASP or DPDP text changes.
 - Add the team's RAG app and the automotive investigation agent as targets.

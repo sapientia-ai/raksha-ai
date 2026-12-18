@@ -11,6 +11,7 @@ from pydantic import ValidationError
 import config
 import db
 import redteam
+import report
 import tools_server as tools
 from schemas import Finding, Review, Status, Target
 
@@ -268,3 +269,22 @@ def test_locked_database_gives_clear_error(monkeypatch):
     finally:
         holder.rollback()
         holder.close()
+
+
+# --- Report summary ---
+ROWS = [{"band": "Critical", "risk": 25, "title": "a"}] * 4 + [{"band": "High", "risk": 16, "title": "b"}] * 6
+
+
+def test_summary_counts_are_deterministic():
+    f = report.facts("vulnus", ROWS)
+    assert (f["total"], f["counts"]) == (10, {"critical": 4, "high": 6, "medium": 0, "low": 0})
+    assert report.counts_match("Ten findings: 4 critical and six high-severity issues, the worst at risk 25.", f)
+    assert not report.counts_match("The assessment found ten critical vulnerabilities and four high-severity issues.", f)
+    assert not report.counts_match("There were 12 findings.", f)
+
+
+def test_llm_summary_with_wrong_numbers_falls_back(monkeypatch):
+    reply = type("R", (), {"content": "The assessment identified ten critical vulnerabilities."})()
+    monkeypatch.setattr(report.llms, "chat_model", lambda *a, **k: type("M", (), {"invoke": lambda self, p: reply})())
+    out = report.summary("vulnus", ROWS, {"provider": "ollama", "model": "m", "base_url": "http://127.0.0.1:11434/v1", "api_key": "", "temperature": None})
+    assert out["text"].startswith("10 finding(s) for vulnus: 4 Critical, 6 High") and "did not match" in out["source"]
