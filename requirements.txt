@@ -1,0 +1,21 @@
+langchain
+langchain-openai
+langgraph
+langgraph-checkpoint-sqlite
+langchain-mcp-adapters
+mcp
+langsmith
+pydantic>=2
+python-dotenv
+pyyaml
+streamlit
+networkx
+rank-bm25
+bandit
+pip-audit
+httpx
+pandas
+jinja2
+pytest
+# optional: remember API keys in the OS keyring
+keyring

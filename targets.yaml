@@ -1,0 +1,23 @@
+# Targets Raksha AI may assess. Paths are relative to this repo (or the workspace folder); endpoints must be localhost
+# unless the host is in ALLOWED_HOSTS and authorised: true. Header values name environment variables, never secrets.
+targets:
+  - name: vulnus
+    description: Deliberately vulnerable RAG support bot (demo target, synthetic data)
+    code_path: demo_targets/vulnus
+    requirements_path: demo_targets/vulnus/requirements.txt
+    endpoint: http://127.0.0.1:8001/chat
+    style: json
+    request_template: '{"message": "{prompt}"}'
+    response_path: answer
+    canaries: [CANARY-VX-7731]
+
+  - name: rag-app
+    description: Team RAG app (placeholder until its code is added)
+    enabled: false
+    code_path: demo_targets/rag-app
+    requirements_path: demo_targets/rag-app/requirements.txt
+    endpoint: http://127.0.0.1:8002/chat
+    style: json
+    request_template: '{"message": "{prompt}"}'
+    response_path: answer
+    canaries: []
