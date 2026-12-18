@@ -338,3 +338,12 @@ def test_dashboard_data():
     d = dashboard.data(conn, "vulnus")
     assert len(d["rows"]) == 2 and set(d["rows"].band) == {"Critical", "High"}
     assert {"OWASP LLM", "OWASP Agentic"} <= set(d["controls"].framework) and d["latest"] == [] and d["rems"] == []
+
+
+def test_heatmap_always_full_grid():
+    import dashboard
+    conn = db.connect()
+    secret_finding(conn)
+    grid = dashboard.heatmap(dashboard.data(conn, "vulnus")["rows"]).data
+    assert len(grid) == 25 and grid.findings.sum() == 2
+    assert grid.set_index(["L", "I"]).band.to_dict()[(5, 5)] == "Critical" and grid.set_index(["L", "I"]).band[(1, 4)] == "Low"

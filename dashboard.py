@@ -7,6 +7,7 @@ import streamlit as st
 
 import db
 import scoring
+from schemas import risk_band
 
 BANDS = ["Critical", "High", "Medium", "Low"]
 COLORS = ["#b00020", "#e8710a", "#f9ab00", "#1e8e3e"]
@@ -27,6 +28,23 @@ def data(conn, target: str) -> dict:
     return {"rows": rows, "latest": latest, "rems": rems, "controls": controls}
 
 
+# --- Heatmap ---
+def heatmap(rows: pd.DataFrame) -> alt.LayerChart:
+    grid = pd.DataFrame([(l, i) for l in range(1, 6) for i in range(1, 6)], columns=["L", "I"])
+    grid = grid.merge(rows.groupby(["L", "I"]).size().rename("findings").reset_index(), how="left").fillna(0)
+    grid["findings"] = grid.findings.astype(int)
+    grid["band"] = [risk_band(l * i) for l, i in zip(grid.L, grid.I)]
+    grid["label"] = grid.findings.map(lambda n: str(n) if n else "")
+    axis = dict(labelAngle=0, labelFontSize=13, titleFontSize=13)
+    base = alt.Chart(grid).encode(x=alt.X("I:O", title="Impact", scale=alt.Scale(domain=[1, 2, 3, 4, 5]), axis=alt.Axis(**axis)),
+                                  y=alt.Y("L:O", title="Likelihood", scale=alt.Scale(domain=[5, 4, 3, 2, 1]), axis=alt.Axis(**axis)))
+    cells = base.mark_rect(stroke="white", strokeWidth=2).encode(
+        color=alt.Color("band:N", title="Risk band", scale=alt.Scale(domain=BANDS, range=COLORS)),
+        opacity=alt.condition("datum.findings > 0", alt.value(1), alt.value(0.35)),
+        tooltip=[alt.Tooltip("L", title="Likelihood"), alt.Tooltip("I", title="Impact"), "band", "findings"])
+    return (cells + base.mark_text(fontSize=18, fontWeight="bold", color="white").encode(text="label:N")).properties(height=360)
+
+
 # --- View ---
 def show(conn, target: str) -> None:
     d = data(conn, target)
@@ -45,21 +63,12 @@ def show(conn, target: str) -> None:
     k[4].metric("Open remediations", sum(r["status"] != "done" for r in rems))
     k[5].metric("Overdue", overdue)
 
-    left, right = st.columns(2)
     if not rows.empty:
-        grid = pd.DataFrame([(l, i) for l in range(1, 6) for i in range(1, 6)], columns=["L", "I"])
-        grid = grid.merge(rows.groupby(["L", "I"]).size().rename("findings").reset_index(), how="left").fillna(0)
-        grid["risk"] = grid.L * grid.I
-        heat = alt.Chart(grid).encode(x=alt.X("I:O", title="Impact"), y=alt.Y("L:O", title="Likelihood", sort="descending"))
-        left.markdown("**Risk heatmap (likelihood × impact)**")
-        left.altair_chart(heat.mark_rect().encode(color=alt.Color("risk:Q", scale=alt.Scale(scheme="yelloworangered"), legend=None),
-                                                  tooltip=["L", "I", "risk", "findings"])
-                          + heat.mark_text(fontSize=16).encode(text=alt.Text("findings:Q", format="d"),
-                                                               opacity=alt.condition("datum.findings > 0", alt.value(1), alt.value(0))),
-                          use_container_width=True)
-        right.markdown("**Findings by band and level**")
-        right.altair_chart(alt.Chart(rows).mark_bar().encode(
-            x=alt.X("level:N", title=None), y=alt.Y("count():Q", title="Findings"),
+        st.markdown("**Risk heatmap (likelihood × impact)**")
+        st.altair_chart(heatmap(rows), use_container_width=True)
+        st.markdown("**Findings by band and level**")
+        st.altair_chart(alt.Chart(rows).mark_bar().encode(
+            y=alt.Y("level:N", title=None), x=alt.X("count():Q", title="Findings"),
             color=alt.Color("band:N", scale=alt.Scale(domain=BANDS, range=COLORS))), use_container_width=True)
 
     left, right = st.columns(2)
