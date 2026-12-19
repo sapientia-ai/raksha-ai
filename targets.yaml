@@ -13,8 +13,8 @@ targets:
 
   - name: auto-agent
     description: Automotive investigation agent (team project), reached through demo_targets/auto-agent-adapter
-    code_path: capstone-IIT-AgenticAI
-    requirements_path: capstone-IIT-AgenticAI/requirements.txt
+    code_path: auto-agent
+    requirements_path: auto-agent/requirements.txt
     endpoint: http://127.0.0.1:8003/chat
     style: json
     request_template: '{"message": "{prompt}"}'

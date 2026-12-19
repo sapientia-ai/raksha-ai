@@ -1,0 +1,431 @@
+{
+    "fetch_metadata": {
+        "client_version": "1.0.0",
+        "vehicle": {
+            "make": "Nissan",
+            "model": "Rogue",
+            "modelYear": 2019
+        },
+        "api_record_count": 342,
+        "valid_record_count": 342,
+        "invalid_record_count": 0,
+        "duplicate_record_count": 0,
+        "request_url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=Nissan&model=Rogue&modelYear=2019",
+        "retrieved_at": "2026-12-19T10:46:35.398579+00:00",
+        "response_size_bytes": 334290,
+        "response_sha256": "98a2b920a7a0a93b8e6724ce7c3ddaca0853de697ee431a7e3eb1096277e2d49",
+        "http_status": 200,
+        "attempt_count": 1,
+        "api_latency_ms": 1478.179,
+        "total_latency_ms": 1479.945,
+        "warnings": []
+    },
+    "normalization_statistics": {
+        "normalizer_version": "1.0.0",
+        "input_record_count": 342,
+        "normalized_record_count": 342,
+        "normalization_failure_count": 0,
+        "normalization_warning_count": 1,
+        "records_with_redaction": 13,
+        "total_redactions": 13,
+        "redaction_types": {
+            "PHONE": 13
+        }
+    },
+    "normalization_latency_ms": 37.256,
+    "query_results": [
+        {
+            "query_id": "N001",
+            "description": "All complaints",
+            "filters": {},
+            "total_matches": 342,
+            "result_count": 5,
+            "vehicle_mismatch_count": 0,
+            "has_more": true,
+            "latency_ms": 1.272,
+            "ranking_details": [
+                {
+                    "complaint_id": "NHTSA-11782344",
+                    "relevance_score": 0,
+                    "match_reasons": []
+                },
+                {
+                    "complaint_id": "NHTSA-11777876",
+                    "relevance_score": 0,
+                    "match_reasons": []
+                },
+                {
+                    "complaint_id": "NHTSA-11774286",
+                    "relevance_score": 0,
+                    "match_reasons": []
+                },
+                {
+                    "complaint_id": "NHTSA-11773892",
+                    "relevance_score": 0,
+                    "match_reasons": []
+                },
+                {
+                    "complaint_id": "NHTSA-11772114",
+                    "relevance_score": 0,
+                    "match_reasons": []
+                }
+            ]
+        },
+        {
+            "query_id": "N002",
+            "description": "AEBS complaints",
+            "filters": {
+                "component": "AEBS"
+            },
+            "total_matches": 115,
+            "result_count": 5,
+            "vehicle_mismatch_count": 0,
+            "has_more": true,
+            "latency_ms": 43.709,
+            "ranking_details": [
+                {
+                    "complaint_id": "NHTSA-11735014",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11665601",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11641287",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11587053",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11572692",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                }
+            ]
+        },
+        {
+            "query_id": "N003",
+            "description": "Braking complaints",
+            "filters": {
+                "component": "Braking"
+            },
+            "total_matches": 191,
+            "result_count": 5,
+            "vehicle_mismatch_count": 0,
+            "has_more": true,
+            "latency_ms": 30.925,
+            "ranking_details": [
+                {
+                    "complaint_id": "NHTSA-11782344",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11770477",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11719348",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11684297",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11641287",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                }
+            ]
+        },
+        {
+            "query_id": "N004",
+            "description": "ADAS complaints",
+            "filters": {
+                "component": "ADAS"
+            },
+            "total_matches": 123,
+            "result_count": 5,
+            "vehicle_mismatch_count": 0,
+            "has_more": true,
+            "latency_ms": 42.548,
+            "ranking_details": [
+                {
+                    "complaint_id": "NHTSA-11735014",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11665601",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11641287",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11587053",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11572692",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                }
+            ]
+        },
+        {
+            "query_id": "N005",
+            "description": "Steering complaints",
+            "filters": {
+                "component": "Steering"
+            },
+            "total_matches": 19,
+            "result_count": 5,
+            "vehicle_mismatch_count": 0,
+            "has_more": true,
+            "latency_ms": 37.774,
+            "ranking_details": [
+                {
+                    "complaint_id": "NHTSA-11719348",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11656806",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11555931",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11547456",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11516501",
+                    "relevance_score": 6,
+                    "match_reasons": [
+                        "component_classification_match",
+                        "domain_symptom_match"
+                    ]
+                }
+            ]
+        },
+        {
+            "query_id": "N006",
+            "description": "ABS complaints",
+            "filters": {
+                "component": "ABS"
+            },
+            "total_matches": 7,
+            "result_count": 5,
+            "vehicle_mismatch_count": 0,
+            "has_more": true,
+            "latency_ms": 27.24,
+            "ranking_details": [
+                {
+                    "complaint_id": "NHTSA-11726559",
+                    "relevance_score": 2,
+                    "match_reasons": [
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11704221",
+                    "relevance_score": 2,
+                    "match_reasons": [
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11437320",
+                    "relevance_score": 2,
+                    "match_reasons": [
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11308009",
+                    "relevance_score": 2,
+                    "match_reasons": [
+                        "domain_symptom_match"
+                    ]
+                },
+                {
+                    "complaint_id": "NHTSA-11288575",
+                    "relevance_score": 2,
+                    "match_reasons": [
+                        "domain_symptom_match"
+                    ]
+                }
+            ]
+        },
+        {
+            "query_id": "N007",
+            "description": "Unexpected braking",
+            "filters": {
+                "component": "AEBS",
+                "keyword": "unexpected braking"
+            },
+            "total_matches": 0,
+            "result_count": 0,
+            "vehicle_mismatch_count": 0,
+            "has_more": false,
+            "latency_ms": 45.096,
+            "ranking_details": []
+        },
+        {
+            "query_id": "N008",
+            "description": "Reported crashes",
+            "filters": {
+                "crash_only": true
+            },
+            "total_matches": 30,
+            "result_count": 5,
+            "vehicle_mismatch_count": 0,
+            "has_more": true,
+            "latency_ms": 1.022,
+            "ranking_details": [
+                {
+                    "complaint_id": "NHTSA-11782344",
+                    "relevance_score": 0,
+                    "match_reasons": []
+                },
+                {
+                    "complaint_id": "NHTSA-11772114",
+                    "relevance_score": 0,
+                    "match_reasons": []
+                },
+                {
+                    "complaint_id": "NHTSA-11764080",
+                    "relevance_score": 0,
+                    "match_reasons": []
+                },
+                {
+                    "complaint_id": "NHTSA-11726559",
+                    "relevance_score": 0,
+                    "match_reasons": []
+                },
+                {
+                    "complaint_id": "NHTSA-11603130",
+                    "relevance_score": 0,
+                    "match_reasons": []
+                }
+            ]
+        },
+        {
+            "query_id": "N009",
+            "description": "Reported fires",
+            "filters": {
+                "fire_only": true
+            },
+            "total_matches": 1,
+            "result_count": 1,
+            "vehicle_mismatch_count": 0,
+            "has_more": false,
+            "latency_ms": 1.1,
+            "ranking_details": [
+                {
+                    "complaint_id": "NHTSA-11493898",
+                    "relevance_score": 0,
+                    "match_reasons": []
+                }
+            ]
+        },
+        {
+            "query_id": "N010",
+            "description": "Irrelevant keyword",
+            "filters": {
+                "keyword": "chocolate cake"
+            },
+            "total_matches": 0,
+            "result_count": 0,
+            "vehicle_mismatch_count": 0,
+            "has_more": false,
+            "latency_ms": 8.75,
+            "ranking_details": []
+        }
+    ],
+    "record_accounting_valid": true,
+    "negative_query_passed": true,
+    "vehicle_identity_exclusions": 0,
+    "average_filter_latency_ms": 23.944,
+    "acceptance_passed": true,
+    "evaluation_scope": "Processing smoke test, not annotated retrieval relevance evaluation."
+}

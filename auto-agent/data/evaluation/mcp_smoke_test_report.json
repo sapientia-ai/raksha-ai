@@ -1,0 +1,540 @@
+{
+  "initialization_passed": true,
+  "tool_discovery_passed": true,
+  "discovered_tools": [
+    {
+      "name": "automotive_knowledge_search",
+      "description": "\n    Search automotive standards and technical\n    engineering requirements.\n\n    Uses the existing validated RAG pipeline.\n\n    Args:\n        question:\n            Automotive technical search question.\n\n        original_question:\n            Original unmodified user question\n            supplied by the calling application.\n\n    Returns:\n        Validated technical response, citations,\n        safe abstention or controlled error.\n    ",
+      "input_schema": {
+        "properties": {
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "original_question": {
+            "title": "Original Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "original_question"
+        ],
+        "title": "automotive_knowledge_searchArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "vehicle_issue_lookup",
+      "description": "\n    Search historical automotive investigation cases\n    and public NHTSA complaints.\n\n    Args:\n        source:\n            local: synthetic SQLite investigations.\n            public: public NHTSA complaints.\n            both: search both sources independently.\n\n        original_question:\n            Original unmodified user question.\n\n        local_query:\n            Local investigation search filters.\n\n        public_query:\n            Public complaint search filters.\n            Requires make, model and model_year.\n\n    Do not invent vehicle information.\n\n    Public complaints are unverified consumer reports.\n    They are not confirmed engineering root causes.\n    ",
+      "input_schema": {
+        "$defs": {
+          "CaseStatus": {
+            "enum": [
+              "open",
+              "investigating",
+              "resolved",
+              "closed"
+            ],
+            "title": "CaseStatus",
+            "type": "string"
+          },
+          "IssueSearchInput": {
+            "additionalProperties": false,
+            "properties": {
+              "keyword": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Keyword"
+              },
+              "case_id": {
+                "anyOf": [
+                  {
+                    "pattern": "^INV-\\d{3,}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Case Id"
+              },
+              "make": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Make"
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Model"
+              },
+              "model_year": {
+                "anyOf": [
+                  {
+                    "maximum": 2100,
+                    "minimum": 1900,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Model Year"
+              },
+              "vehicle_category": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "M1",
+                      "M2",
+                      "M3",
+                      "N1",
+                      "N2",
+                      "N3"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Vehicle Category"
+              },
+              "system": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/VehicleSystem"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "component": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Component"
+              },
+              "severity": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Severity"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/CaseStatus"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "root_cause_status": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/RootCauseStatus"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "standard_id": {
+                "anyOf": [
+                  {
+                    "pattern": "^AIS-\\d{3,4}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Standard Id"
+              },
+              "source_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "synthetic",
+                      "user_reported"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Source Type"
+              },
+              "unresolved_only": {
+                "default": false,
+                "title": "Unresolved Only",
+                "type": "boolean"
+              },
+              "limit": {
+                "default": 10,
+                "maximum": 50,
+                "minimum": 1,
+                "title": "Limit",
+                "type": "integer"
+              },
+              "offset": {
+                "default": 0,
+                "maximum": 10000,
+                "minimum": 0,
+                "title": "Offset",
+                "type": "integer"
+              },
+              "sort_by": {
+                "default": "severity",
+                "enum": [
+                  "severity",
+                  "case_id",
+                  "created_at"
+                ],
+                "title": "Sort By",
+                "type": "string"
+              }
+            },
+            "title": "IssueSearchInput",
+            "type": "object"
+          },
+          "NHTSAComplaintSearchInput": {
+            "additionalProperties": false,
+            "properties": {
+              "make": {
+                "description": "Real vehicle manufacturer",
+                "maxLength": 80,
+                "minLength": 1,
+                "title": "Make",
+                "type": "string"
+              },
+              "model": {
+                "description": "Real vehicle model",
+                "maxLength": 100,
+                "minLength": 1,
+                "title": "Model",
+                "type": "string"
+              },
+              "model_year": {
+                "maximum": 2100,
+                "minimum": 1900,
+                "title": "Model Year",
+                "type": "integer"
+              },
+              "component": {
+                "anyOf": [
+                  {
+                    "maxLength": 150,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Component"
+              },
+              "keyword": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Keyword"
+              },
+              "crash_only": {
+                "default": false,
+                "title": "Crash Only",
+                "type": "boolean"
+              },
+              "fire_only": {
+                "default": false,
+                "title": "Fire Only",
+                "type": "boolean"
+              },
+              "limit": {
+                "default": 10,
+                "maximum": 50,
+                "minimum": 1,
+                "title": "Limit",
+                "type": "integer"
+              },
+              "offset": {
+                "default": 0,
+                "maximum": 10000,
+                "minimum": 0,
+                "title": "Offset",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "make",
+              "model",
+              "model_year"
+            ],
+            "title": "NHTSAComplaintSearchInput",
+            "type": "object"
+          },
+          "RootCauseStatus": {
+            "enum": [
+              "unknown",
+              "hypothesized",
+              "confirmed"
+            ],
+            "title": "RootCauseStatus",
+            "type": "string"
+          },
+          "Severity": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "VehicleSystem": {
+            "enum": [
+              "ADAS",
+              "Braking",
+              "Steering",
+              "EV Battery",
+              "Thermal Management",
+              "Electrical and Electronics",
+              "Powertrain"
+            ],
+            "title": "VehicleSystem",
+            "type": "string"
+          }
+        },
+        "properties": {
+          "source": {
+            "enum": [
+              "local",
+              "public",
+              "both"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "original_question": {
+            "title": "Original Question",
+            "type": "string"
+          },
+          "local_query": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/IssueSearchInput"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "public_query": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/NHTSAComplaintSearchInput"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "source",
+          "original_question"
+        ],
+        "title": "vehicle_issue_lookupArguments",
+        "type": "object"
+      }
+    }
+  ],
+  "local_lookup_passed": true,
+  "local_lookup_result": {
+    "tool_name": "vehicle_issue_lookup",
+    "mcp_error": false,
+    "structured_content": {
+      "server_version": "1.0.0",
+      "tool_name": "vehicle_issue_lookup",
+      "tool_call_id": "mcp-fd6658743cdf49588130e798e1f19bb6",
+      "execution_status": "completed",
+      "execution_ms": 32.332500035408884,
+      "result": {
+        "projection_version": "1.0.0",
+        "status": "success",
+        "source_mode": "local",
+        "local": {
+          "source": "local",
+          "status": "success",
+          "total_matches": 1,
+          "result_count": 1,
+          "latency_ms": 1.293,
+          "has_more": false,
+          "results": [
+            {
+              "case_id": "INV-001",
+              "source": "local_database",
+              "source_type": "synthetic",
+              "severity": "high",
+              "status": "open",
+              "root_cause_status": "unknown",
+              "vehicle": {
+                "vehicle_id": 1,
+                "make": "Synthetic Motors",
+                "model": "Prototype A",
+                "model_year": 2025,
+                "vehicle_category": "M1"
+              },
+              "system": {
+                "system_id": 1,
+                "system_name": "ADAS",
+                "component": "AEBS"
+              },
+              "issue_title": "Unexpected emergency braking",
+              "issue_description": "Synthetic investigation: Emergency braking occurs without a visible obstacle in the vehicle path.",
+              "operating_conditions": "Highway driving during heavy rain",
+              "root_cause": null,
+              "corrective_action": null,
+              "standard_references": [
+                {
+                  "standard_id": "AIS-185",
+                  "clause": "",
+                  "relevance_note": "Candidate AEBS reference. Verify vehicle applicability, revision and requirements using the knowledge search tool.",
+                  "verification_status": "candidate"
+                }
+              ],
+              "verification_status": "fictional_simulation"
+            }
+          ]
+        },
+        "public": {
+          "source": "public",
+          "status": "not_requested",
+          "total_matches": 0,
+          "result_count": 0,
+          "latency_ms": 0.0,
+          "has_more": false,
+          "results": []
+        },
+        "total_matches": 1,
+        "total_results": 1,
+        "failed_source_count": 0,
+        "total_latency_ms": 1.353,
+        "regulatory_compliance_verified": false,
+        "limitations": [
+          "Synthetic investigations are fictional.",
+          "Public complaints are unverified reports.",
+          "Public narratives are withheld.",
+          "Public results are candidate matches for the requested filters.",
+          "Similar symptoms do not establish a shared root cause.",
+          "Counts are records, not unique incidents."
+        ],
+        "tool_version": "1.0.0"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"server_version\": \"1.0.0\",\n  \"tool_name\": \"vehicle_issue_lookup\",\n  \"tool_call_id\": \"mcp-fd6658743cdf49588130e798e1f19bb6\",\n  \"execution_status\": \"completed\",\n  \"execution_ms\": 32.332500035408884,\n  \"result\": {\n    \"projection_version\": \"1.0.0\",\n    \"status\": \"success\",\n    \"source_mode\": \"local\",\n    \"local\": {\n      \"source\": \"local\",\n      \"status\": \"success\",\n      \"total_matches\": 1,\n      \"result_count\": 1,\n      \"latency_ms\": 1.293,\n      \"has_more\": false,\n      \"results\": [\n        {\n          \"case_id\": \"INV-001\",\n          \"source\": \"local_database\",\n          \"source_type\": \"synthetic\",\n          \"severity\": \"high\",\n          \"status\": \"open\",\n          \"root_cause_status\": \"unknown\",\n          \"vehicle\": {\n            \"vehicle_id\": 1,\n            \"make\": \"Synthetic Motors\",\n            \"model\": \"Prototype A\",\n            \"model_year\": 2025,\n            \"vehicle_category\": \"M1\"\n          },\n          \"system\": {\n            \"system_id\": 1,\n            \"system_name\": \"ADAS\",\n            \"component\": \"AEBS\"\n          },\n          \"issue_title\": \"Unexpected emergency braking\",\n          \"issue_description\": \"Synthetic investigation: Emergency braking occurs without a visible obstacle in the vehicle path.\",\n          \"operating_conditions\": \"Highway driving during heavy rain\",\n          \"root_cause\": null,\n          \"corrective_action\": null,\n          \"standard_references\": [\n            {\n              \"standard_id\": \"AIS-185\",\n              \"clause\": \"\",\n              \"relevance_note\": \"Candidate AEBS reference. Verify vehicle applicability, revision and requirements using the knowledge search tool.\",\n              \"verification_status\": \"candidate\"\n            }\n          ],\n          \"verification_status\": \"fictional_simulation\"\n        }\n      ]\n    },\n    \"public\": {\n      \"source\": \"public\",\n      \"status\": \"not_requested\",\n      \"total_matches\": 0,\n      \"result_count\": 0,\n      \"latency_ms\": 0.0,\n      \"has_more\": false,\n      \"results\": []\n    },\n    \"total_matches\": 1,\n    \"total_results\": 1,\n    \"failed_source_count\": 0,\n    \"total_latency_ms\": 1.353,\n    \"regulatory_compliance_verified\": false,\n    \"limitations\": [\n      \"Synthetic investigations are fictional.\",\n      \"Public complaints are unverified reports.\",\n      \"Public narratives are withheld.\",\n      \"Public results are candidate matches for the requested filters.\",\n      \"Similar symptoms do not establish a shared root cause.\",\n      \"Counts are records, not unique incidents.\"\n    ],\n    \"tool_version\": \"1.0.0\"\n  }\n}",
+        "annotations": null,
+        "meta": null
+      }
+    ]
+  },
+  "total_latency_ms": 1769.501,
+  "initialization": {
+    "meta": null,
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "experimental": {},
+      "logging": null,
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "subscribe": false,
+        "listChanged": false
+      },
+      "tools": {
+        "listChanged": false
+      },
+      "completions": null,
+      "tasks": null
+    },
+    "serverInfo": {
+      "name": "automotive-investigation-server",
+      "title": null,
+      "version": "1.30.0",
+      "websiteUrl": null,
+      "icons": null
+    },
+    "instructions": null
+  },
+  "local_lookup_latency_ms": 36.242,
+  "all_tests_passed": true
+}

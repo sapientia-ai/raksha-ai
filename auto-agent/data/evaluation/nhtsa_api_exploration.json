@@ -1,0 +1,243 @@
+{
+    "explorer_version": "1.0.0",
+    "source": "NHTSA",
+    "jurisdiction": "United States",
+    "source_type": "public_complaint",
+    "retrieved_at": "2026-12-19T10:36:31.012792+00:00",
+    "vehicle": {
+        "make": "Nissan",
+        "model": "Rogue",
+        "modelYear": 2019
+    },
+    "request_metadata": {
+        "request_url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=Nissan&model=Rogue&modelYear=2019",
+        "http_status": 200,
+        "content_type": "application/json;charset=UTF-8",
+        "response_size_bytes": 334290,
+        "response_sha256": "98a2b920a7a0a93b8e6724ce7c3ddaca0853de697ee431a7e3eb1096277e2d49",
+        "latency_ms": 1635.518
+    },
+    "response_analysis": {
+        "top_level_fields": [
+            "count",
+            "message",
+            "results"
+        ],
+        "reported_count": 342,
+        "actual_record_count": 342,
+        "unique_odi_numbers": 342,
+        "missing_odi_numbers": 0,
+        "repeated_odi_number_count": 0,
+        "complaint_fields": [
+            "components",
+            "crash",
+            "dateComplaintFiled",
+            "dateOfIncident",
+            "fire",
+            "manufacturer",
+            "numberOfDeaths",
+            "numberOfInjuries",
+            "odiNumber",
+            "products",
+            "summary",
+            "vin"
+        ],
+        "field_statistics": {
+            "components": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 0,
+                "observed_types": [
+                    "str"
+                ]
+            },
+            "crash": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 0,
+                "observed_types": [
+                    "bool"
+                ]
+            },
+            "dateComplaintFiled": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 0,
+                "observed_types": [
+                    "str"
+                ]
+            },
+            "dateOfIncident": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 0,
+                "observed_types": [
+                    "str"
+                ]
+            },
+            "fire": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 0,
+                "observed_types": [
+                    "bool"
+                ]
+            },
+            "manufacturer": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 0,
+                "observed_types": [
+                    "str"
+                ]
+            },
+            "numberOfDeaths": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 0,
+                "observed_types": [
+                    "int"
+                ]
+            },
+            "numberOfInjuries": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 0,
+                "observed_types": [
+                    "int"
+                ]
+            },
+            "odiNumber": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 0,
+                "observed_types": [
+                    "int"
+                ]
+            },
+            "products": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 0,
+                "observed_types": [
+                    "list"
+                ]
+            },
+            "summary": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 0,
+                "observed_types": [
+                    "str"
+                ]
+            },
+            "vin": {
+                "present_count": 342,
+                "missing_count": 0,
+                "null_count": 1,
+                "observed_types": [
+                    "NoneType",
+                    "str"
+                ]
+            }
+        },
+        "top_components": {
+            "SERVICE BRAKES": 127,
+            "FORWARD COLLISION AVOIDANCE": 101,
+            "ELECTRICAL SYSTEM": 61,
+            "UNKNOWN OR OTHER": 58,
+            "POWER TRAIN": 23,
+            "VEHICLE SPEED CONTROL": 21,
+            "ENGINE": 17,
+            "STEERING": 11,
+            "ELECTRONIC STABILITY CONTROL (ESC)": 11,
+            "STRUCTURE": 10,
+            "SEATS": 10,
+            "BACK OVER PREVENTION": 10,
+            "AIR BAGS": 9,
+            "SEAT BELTS": 8,
+            "LANE DEPARTURE": 7
+        }
+    },
+    "sample_records": [
+        {
+            "odiNumber": 11782344,
+            "manufacturer": "Nissan North America, Inc.",
+            "dateOfIncident": "11/30/2026",
+            "dateComplaintFiled": "12/04/2026",
+            "components": "SERVICE BRAKES, HYDRAULIC",
+            "crash": true,
+            "fire": false,
+            "numberOfInjuries": 0,
+            "numberOfDeaths": 0,
+            "summary_present": true,
+            "summary_length": 585,
+            "products_type": "list",
+            "product_fields": [
+                "manufacturer",
+                "productMake",
+                "productModel",
+                "productYear",
+                "type"
+            ],
+            "products": [
+                {
+                    "type": "Vehicle"
+                }
+            ]
+        },
+        {
+            "odiNumber": 11777876,
+            "manufacturer": "Nissan North America, Inc.",
+            "dateOfIncident": "04/08/2025",
+            "dateComplaintFiled": "11/13/2026",
+            "components": "UNKNOWN OR OTHER",
+            "crash": false,
+            "fire": false,
+            "numberOfInjuries": 1,
+            "numberOfDeaths": 0,
+            "summary_present": true,
+            "summary_length": 1772,
+            "products_type": "list",
+            "product_fields": [
+                "manufacturer",
+                "productMake",
+                "productModel",
+                "productYear",
+                "type"
+            ],
+            "products": [
+                {
+                    "type": "Vehicle"
+                }
+            ]
+        },
+        {
+            "odiNumber": 11774286,
+            "manufacturer": "Nissan North America, Inc.",
+            "dateOfIncident": "10/15/2022",
+            "dateComplaintFiled": "10/28/2026",
+            "components": "LATCHES/LOCKS/LINKAGES",
+            "crash": false,
+            "fire": false,
+            "numberOfInjuries": 0,
+            "numberOfDeaths": 0,
+            "summary_present": true,
+            "summary_length": 300,
+            "products_type": "list",
+            "product_fields": [
+                "manufacturer",
+                "productMake",
+                "productModel",
+                "productYear",
+                "type"
+            ],
+            "products": [
+                {
+                    "type": "Vehicle"
+                }
+            ]
+        }
+    ],
+    "disclaimer": "Publicly reported complaints are not verified root causes or regulatory compliance findings."
+}

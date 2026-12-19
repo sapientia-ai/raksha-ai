@@ -1,0 +1,1142 @@
+{
+    "cases": [
+        {
+            "case_id": "INV-001",
+            "component": "AEBS",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Emergency braking occurs without a visible obstacle in the vehicle path.",
+            "issue_title": "Unexpected emergency braking",
+            "operating_conditions": "Highway driving during heavy rain",
+            "root_cause": null,
+            "root_cause_status": "unknown",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate AEBS reference. Verify vehicle applicability, revision and requirements using the knowledge search tool.",
+                    "standard_id": "AIS-185",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "open",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype A",
+                "model_year": 2025,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-002",
+            "component": "AEBS",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Braking response is delayed during a simulated pedestrian crossing.",
+            "issue_title": "Delayed pedestrian braking response",
+            "operating_conditions": "Urban road at dusk",
+            "root_cause": "Simulated hypothesis: Delayed pedestrian track confirmation",
+            "root_cause_status": "hypothesized",
+            "severity": "critical",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate AEBS reference. Verify vehicle applicability, revision and requirements using the knowledge search tool.",
+                    "standard_id": "AIS-185",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "investigating",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-003",
+            "component": "ACC",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Vehicle speed oscillates while following a lead vehicle.",
+            "issue_title": "Adaptive cruise control speed oscillation",
+            "operating_conditions": "Moderate highway traffic",
+            "root_cause": "Simulated hypothesis: Unstable longitudinal controller tuning",
+            "root_cause_status": "hypothesized",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype C",
+                "model_year": 2025,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-004",
+            "component": "ACC",
+            "corrective_action": "Simulated corrective action: Evaluate lane association and target selection logic",
+            "issue_description": "Synthetic investigation: Cruise control follows an object in an adjacent traffic lane.",
+            "issue_title": "Incorrect lead vehicle selection",
+            "operating_conditions": "Curved multilane highway",
+            "root_cause": "Confirmed within fictional scenario: Incorrect lane association of radar tracks",
+            "root_cause_status": "confirmed",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "resolved",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype F",
+                "model_year": 2026,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-005",
+            "component": "LDW",
+            "corrective_action": "Simulated corrective action: Review lane confidence thresholds",
+            "issue_description": "Synthetic investigation: Lane departure warning activates while the vehicle remains in its lane.",
+            "issue_title": "False lane departure warning",
+            "operating_conditions": "Road with faded lane markings",
+            "root_cause": "Confirmed within fictional scenario: Incorrect lane boundary estimation",
+            "root_cause_status": "confirmed",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "closed",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype D",
+                "model_year": 2025,
+                "vehicle_category": "N2"
+            }
+        },
+        {
+            "case_id": "INV-006",
+            "component": "LKA",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Repeated steering corrections occur during lane keeping assistance.",
+            "issue_title": "Lane keeping steering oscillation",
+            "operating_conditions": "Straight highway at constant speed",
+            "root_cause": null,
+            "root_cause_status": "unknown",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "open",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype E",
+                "model_year": 2026,
+                "vehicle_category": "M2"
+            }
+        },
+        {
+            "case_id": "INV-007",
+            "component": "BSD",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: A simulated adjacent vehicle is not detected in the blind spot.",
+            "issue_title": "Missed blind spot detection",
+            "operating_conditions": "Multilane road during rain",
+            "root_cause": "Simulated hypothesis: Reduced radar detection confidence",
+            "root_cause_status": "hypothesized",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype A",
+                "model_year": 2025,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-008",
+            "component": "BSD",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Blind spot warning remains active without an adjacent vehicle.",
+            "issue_title": "Persistent blind spot false alert",
+            "operating_conditions": "Driving beside metal guardrails",
+            "root_cause": "Simulated hypothesis: Stationary infrastructure misclassification",
+            "root_cause_status": "hypothesized",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-009",
+            "component": "DMS",
+            "corrective_action": "Simulated corrective action: Review landmark confidence and temporal aggregation",
+            "issue_description": "Synthetic investigation: Driver monitoring reports drowsiness during normal attentive driving.",
+            "issue_title": "Incorrect driver drowsiness alert",
+            "operating_conditions": "Night driving with spectacles",
+            "root_cause": "Confirmed within fictional scenario: Incorrect eyelid landmark estimation",
+            "root_cause_status": "confirmed",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "resolved",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype C",
+                "model_year": 2025,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-010",
+            "component": "DMS",
+            "corrective_action": "Simulated corrective action: Evaluate exposure recovery behavior",
+            "issue_description": "Synthetic investigation: Driver monitoring becomes unavailable during changing illumination.",
+            "issue_title": "Driver monitoring camera unavailable",
+            "operating_conditions": "Entering a brightly illuminated tunnel exit",
+            "root_cause": "Confirmed within fictional scenario: Camera exposure adaptation delay",
+            "root_cause_status": "confirmed",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "closed",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype F",
+                "model_year": 2026,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-011",
+            "component": "TSR",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Traffic sign recognition displays an incorrect speed limit.",
+            "issue_title": "Incorrect speed limit recognition",
+            "operating_conditions": "Road with temporary construction signs",
+            "root_cause": null,
+            "root_cause_status": "unknown",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "open",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype D",
+                "model_year": 2025,
+                "vehicle_category": "N2"
+            }
+        },
+        {
+            "case_id": "INV-012",
+            "component": "Parking Assist",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Parking assistance intermittently fails to report a nearby obstacle.",
+            "issue_title": "Parking obstacle detection inconsistency",
+            "operating_conditions": "Low-speed parking near a narrow pole",
+            "root_cause": "Simulated hypothesis: Weak ultrasonic return signal",
+            "root_cause_status": "hypothesized",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype E",
+                "model_year": 2026,
+                "vehicle_category": "M2"
+            }
+        },
+        {
+            "case_id": "INV-013",
+            "component": "Front Camera",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Camera perception confidence drops during direct sunlight exposure.",
+            "issue_title": "Front camera image degradation",
+            "operating_conditions": "Early morning driving toward sunlight",
+            "root_cause": "Simulated hypothesis: Image saturation caused by glare",
+            "root_cause_status": "hypothesized",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype A",
+                "model_year": 2025,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-014",
+            "component": "Sensor Fusion",
+            "corrective_action": "Simulated corrective action: Evaluate synchronization and association validation",
+            "issue_description": "Synthetic investigation: Radar and camera detections are associated with different objects.",
+            "issue_title": "Radar camera object association mismatch",
+            "operating_conditions": "Dense urban traffic",
+            "root_cause": "Confirmed within fictional scenario: Timestamp alignment inconsistency",
+            "root_cause_status": "confirmed",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "resolved",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-015",
+            "component": "ADAS ECU",
+            "corrective_action": "Simulated corrective action: Review thermal and processing resource management",
+            "issue_description": "Synthetic investigation: Multiple assistance functions temporarily become unavailable.",
+            "issue_title": "Intermittent ADAS availability loss",
+            "operating_conditions": "Extended driving at high ambient temperature",
+            "root_cause": "Confirmed within fictional scenario: Simulated ECU thermal resource limitation",
+            "root_cause_status": "confirmed",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "closed",
+            "system": "ADAS",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype C",
+                "model_year": 2025,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-016",
+            "component": "ABS",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: ABS warning appears intermittently during normal driving.",
+            "issue_title": "Intermittent ABS warning",
+            "operating_conditions": "Uneven road with repeated vibration",
+            "root_cause": null,
+            "root_cause_status": "unknown",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate braking-system reference. Exact applicability to this vehicle and component has not been verified.",
+                    "standard_id": "AIS-150",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "open",
+            "system": "Braking",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype D",
+                "model_year": 2025,
+                "vehicle_category": "N2"
+            }
+        },
+        {
+            "case_id": "INV-017",
+            "component": "ABS",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: ABS activates unexpectedly during low-speed braking on a dry road.",
+            "issue_title": "Low-speed ABS activation anomaly",
+            "operating_conditions": "Approaching a parking entrance",
+            "root_cause": "Simulated hypothesis: Wheel-speed signal dropout",
+            "root_cause_status": "hypothesized",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate braking-system reference. Exact applicability to this vehicle and component has not been verified.",
+                    "standard_id": "AIS-150",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "investigating",
+            "system": "Braking",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype E",
+                "model_year": 2026,
+                "vehicle_category": "M2"
+            }
+        },
+        {
+            "case_id": "INV-018",
+            "component": "Brake Booster",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Driver requires increased pedal effort to achieve expected deceleration.",
+            "issue_title": "Increased brake pedal effort",
+            "operating_conditions": "Repeated braking in urban traffic",
+            "root_cause": "Simulated hypothesis: Reduced simulated brake assistance",
+            "root_cause_status": "hypothesized",
+            "severity": "critical",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate braking-system reference. Exact applicability to this vehicle and component has not been verified.",
+                    "standard_id": "AIS-150",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "investigating",
+            "system": "Braking",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype F",
+                "model_year": 2026,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-019",
+            "component": "Hydraulic Brake",
+            "corrective_action": "Simulated corrective action: Inspect hydraulic system response",
+            "issue_description": "Synthetic investigation: Hydraulic pressure builds more slowly than expected during braking.",
+            "issue_title": "Brake pressure response delay",
+            "operating_conditions": "Cold-start braking test",
+            "root_cause": "Confirmed within fictional scenario: Hydraulic response inconsistency",
+            "root_cause_status": "confirmed",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate braking-system reference. Exact applicability to this vehicle and component has not been verified.",
+                    "standard_id": "AIS-150",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "resolved",
+            "system": "Braking",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype A",
+                "model_year": 2025,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-020",
+            "component": "Brake Disc",
+            "corrective_action": "Simulated corrective action: Evaluate disc geometry and manufacturing variation",
+            "issue_description": "Synthetic investigation: Steering and pedal vibration occur during moderate braking.",
+            "issue_title": "Brake judder during deceleration",
+            "operating_conditions": "Highway deceleration",
+            "root_cause": "Confirmed within fictional scenario: Simulated brake disc thickness variation",
+            "root_cause_status": "confirmed",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate braking-system reference. Exact applicability to this vehicle and component has not been verified.",
+                    "standard_id": "AIS-150",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "closed",
+            "system": "Braking",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-021",
+            "component": "Brake Pad",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Audible squeal occurs during light brake application.",
+            "issue_title": "Brake squeal at low speed",
+            "operating_conditions": "Low-speed city driving",
+            "root_cause": null,
+            "root_cause_status": "unknown",
+            "severity": "low",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate braking-system reference. Exact applicability to this vehicle and component has not been verified.",
+                    "standard_id": "AIS-150",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "open",
+            "system": "Braking",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype C",
+                "model_year": 2025,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-022",
+            "component": "Regenerative Braking",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: A noticeable jerk occurs during regenerative-to-friction braking transition.",
+            "issue_title": "Regenerative braking transition jerk",
+            "operating_conditions": "Electric vehicle urban deceleration",
+            "root_cause": "Simulated hypothesis: Inconsistent brake torque blending",
+            "root_cause_status": "hypothesized",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate braking-system reference. Exact applicability to this vehicle and component has not been verified.",
+                    "standard_id": "AIS-150",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "investigating",
+            "system": "Braking",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype F",
+                "model_year": 2026,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-023",
+            "component": "EPB",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Parking brake release is delayed after a valid release request.",
+            "issue_title": "Electronic parking brake release delay",
+            "operating_conditions": "Vehicle starting on an incline",
+            "root_cause": "Simulated hypothesis: Actuator response latency",
+            "root_cause_status": "hypothesized",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate braking-system reference. Exact applicability to this vehicle and component has not been verified.",
+                    "standard_id": "AIS-150",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "investigating",
+            "system": "Braking",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype E",
+                "model_year": 2026,
+                "vehicle_category": "M2"
+            }
+        },
+        {
+            "case_id": "INV-024",
+            "component": "EBD",
+            "corrective_action": "Simulated corrective action: Evaluate load estimation and brake distribution logic",
+            "issue_description": "Synthetic investigation: Simulated braking force differs unexpectedly between axles.",
+            "issue_title": "Uneven braking force distribution",
+            "operating_conditions": "Loaded commercial vehicle braking",
+            "root_cause": "Confirmed within fictional scenario: Incorrect load estimation input",
+            "root_cause_status": "confirmed",
+            "severity": "critical",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate braking-system reference. Exact applicability to this vehicle and component has not been verified.",
+                    "standard_id": "AIS-150",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "resolved",
+            "system": "Braking",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype E",
+                "model_year": 2026,
+                "vehicle_category": "M2"
+            }
+        },
+        {
+            "case_id": "INV-025",
+            "component": "Brake Assist",
+            "corrective_action": "Simulated corrective action: Review brake assistance trigger validation",
+            "issue_description": "Synthetic investigation: Brake assistance response varies during repeated simulated emergency stops.",
+            "issue_title": "Emergency brake assistance inconsistency",
+            "operating_conditions": "Controlled proving-ground test",
+            "root_cause": "Confirmed within fictional scenario: Inconsistent pedal input interpretation",
+            "root_cause_status": "confirmed",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [
+                {
+                    "clause": "",
+                    "relevance_note": "Candidate braking-system reference. Exact applicability to this vehicle and component has not been verified.",
+                    "standard_id": "AIS-150",
+                    "verification_status": "candidate"
+                }
+            ],
+            "status": "closed",
+            "system": "Braking",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype A",
+                "model_year": 2025,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-026",
+            "component": "EPS",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Electric steering assistance temporarily becomes unavailable.",
+            "issue_title": "Intermittent steering assistance loss",
+            "operating_conditions": "Repeated low-speed steering maneuvers",
+            "root_cause": null,
+            "root_cause_status": "unknown",
+            "severity": "critical",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "open",
+            "system": "Steering",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-027",
+            "component": "EPS",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Steering effort differs between left and right steering inputs.",
+            "issue_title": "Uneven steering assistance",
+            "operating_conditions": "Low-speed parking maneuver",
+            "root_cause": "Simulated hypothesis: Torque sensor offset",
+            "root_cause_status": "hypothesized",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "Steering",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype C",
+                "model_year": 2025,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-028",
+            "component": "Steering Angle Sensor",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Reported steering angle differs from the simulated reference angle.",
+            "issue_title": "Steering angle signal mismatch",
+            "operating_conditions": "Straight-line driving after alignment",
+            "root_cause": "Simulated hypothesis: Sensor zero-point calibration error",
+            "root_cause_status": "hypothesized",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "Steering",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype D",
+                "model_year": 2025,
+                "vehicle_category": "N2"
+            }
+        },
+        {
+            "case_id": "INV-029",
+            "component": "Steering Rack",
+            "corrective_action": "Simulated corrective action: Inspect rack assembly tolerances",
+            "issue_description": "Synthetic investigation: Knocking noise is observed during small steering direction changes.",
+            "issue_title": "Steering rack knocking noise",
+            "operating_conditions": "Low-speed uneven road",
+            "root_cause": "Confirmed within fictional scenario: Simulated mechanical clearance variation",
+            "root_cause_status": "confirmed",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "resolved",
+            "system": "Steering",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype E",
+                "model_year": 2026,
+                "vehicle_category": "M2"
+            }
+        },
+        {
+            "case_id": "INV-030",
+            "component": "EPS ECU",
+            "corrective_action": "Simulated corrective action: Review thermal operating envelope",
+            "issue_description": "Synthetic investigation: Steering assistance decreases during repeated maneuvering.",
+            "issue_title": "Steering assistance thermal reduction",
+            "operating_conditions": "High ambient temperature parking test",
+            "root_cause": "Confirmed within fictional scenario: Simulated thermal protection activation",
+            "root_cause_status": "confirmed",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "closed",
+            "system": "Steering",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype F",
+                "model_year": 2026,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-031",
+            "component": "BMS",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Displayed battery charge differs from simulated reference measurements.",
+            "issue_title": "Battery state of charge estimation drift",
+            "operating_conditions": "Repeated partial charging cycles",
+            "root_cause": null,
+            "root_cause_status": "unknown",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "open",
+            "system": "EV Battery",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-032",
+            "component": "Battery Pack",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Cell voltage variation increases during charging.",
+            "issue_title": "Battery cell voltage imbalance",
+            "operating_conditions": "Controlled charging cycle",
+            "root_cause": "Simulated hypothesis: Simulated cell capacity variation",
+            "root_cause_status": "hypothesized",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "EV Battery",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype F",
+                "model_year": 2026,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-033",
+            "component": "Battery Temperature Sensor",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Battery temperature readings differ from reference measurements.",
+            "issue_title": "Battery temperature measurement mismatch",
+            "operating_conditions": "High ambient temperature test",
+            "root_cause": "Simulated hypothesis: Simulated sensor offset",
+            "root_cause_status": "hypothesized",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "EV Battery",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-034",
+            "component": "HV Contactor",
+            "corrective_action": "Simulated corrective action: Evaluate contactor diagnostics",
+            "issue_description": "Synthetic investigation: Reported contactor state differs from simulated feedback.",
+            "issue_title": "High-voltage contactor status mismatch",
+            "operating_conditions": "Vehicle startup sequence",
+            "root_cause": "Confirmed within fictional scenario: Contactor feedback signal inconsistency",
+            "root_cause_status": "confirmed",
+            "severity": "critical",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "resolved",
+            "system": "EV Battery",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype F",
+                "model_year": 2026,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-035",
+            "component": "Charging System",
+            "corrective_action": "Simulated corrective action: Review charging communication logs",
+            "issue_description": "Synthetic investigation: Charging stops unexpectedly during a controlled charging session.",
+            "issue_title": "Intermittent charging interruption",
+            "operating_conditions": "AC charging at moderate temperature",
+            "root_cause": "Confirmed within fictional scenario: Simulated communication interruption",
+            "root_cause_status": "confirmed",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "closed",
+            "system": "EV Battery",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-036",
+            "component": "Cooling Pump",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Coolant flow is below the simulated expected operating range.",
+            "issue_title": "Reduced coolant circulation",
+            "operating_conditions": "Extended high-load driving",
+            "root_cause": null,
+            "root_cause_status": "unknown",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "open",
+            "system": "Thermal Management",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype F",
+                "model_year": 2026,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-037",
+            "component": "Radiator Fan",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Cooling fan activation occurs later than expected.",
+            "issue_title": "Delayed cooling fan activation",
+            "operating_conditions": "Stationary vehicle at high temperature",
+            "root_cause": "Simulated hypothesis: Temperature input interpretation delay",
+            "root_cause_status": "hypothesized",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "Thermal Management",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype A",
+                "model_year": 2025,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-038",
+            "component": "HVAC",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Cabin cooling performance varies during constant operating conditions.",
+            "issue_title": "Inconsistent cabin cooling",
+            "operating_conditions": "Hot-weather urban driving",
+            "root_cause": "Simulated hypothesis: Simulated refrigerant flow variation",
+            "root_cause_status": "hypothesized",
+            "severity": "low",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "Thermal Management",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-039",
+            "component": "Thermostat",
+            "corrective_action": "Simulated corrective action: Inspect thermal control behavior",
+            "issue_description": "Synthetic investigation: Powertrain temperature rises more slowly than expected.",
+            "issue_title": "Slow powertrain warm-up",
+            "operating_conditions": "Cold-start driving cycle",
+            "root_cause": "Confirmed within fictional scenario: Simulated thermostat response variation",
+            "root_cause_status": "confirmed",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "resolved",
+            "system": "Thermal Management",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype D",
+                "model_year": 2025,
+                "vehicle_category": "N2"
+            }
+        },
+        {
+            "case_id": "INV-040",
+            "component": "Battery Cooling",
+            "corrective_action": "Simulated corrective action: Evaluate cooling circuit uniformity",
+            "issue_description": "Synthetic investigation: Simulated battery module temperatures show inconsistent cooling behavior.",
+            "issue_title": "Uneven battery module cooling",
+            "operating_conditions": "Extended charging operation",
+            "root_cause": "Confirmed within fictional scenario: Uneven coolant flow distribution",
+            "root_cause_status": "confirmed",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "closed",
+            "system": "Thermal Management",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype F",
+                "model_year": 2026,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-041",
+            "component": "CAN Network",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Vehicle controllers intermittently report communication timeouts.",
+            "issue_title": "Intermittent CAN communication timeout",
+            "operating_conditions": "Uneven-road durability test",
+            "root_cause": null,
+            "root_cause_status": "unknown",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "open",
+            "system": "Electrical and Electronics",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype E",
+                "model_year": 2026,
+                "vehicle_category": "M2"
+            }
+        },
+        {
+            "case_id": "INV-042",
+            "component": "12V Battery",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Low-voltage battery charge decreases unexpectedly while parked.",
+            "issue_title": "Excessive parked vehicle battery drain",
+            "operating_conditions": "Extended parked vehicle condition",
+            "root_cause": "Simulated hypothesis: Controller remains in an active state",
+            "root_cause_status": "hypothesized",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "Electrical and Electronics",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype F",
+                "model_year": 2026,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-043",
+            "component": "Instrument Cluster",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Instrument display temporarily resets during normal vehicle operation.",
+            "issue_title": "Intermittent instrument display reset",
+            "operating_conditions": "Repeated vehicle electrical load changes",
+            "root_cause": "Simulated hypothesis: Simulated supply voltage instability",
+            "root_cause_status": "hypothesized",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "Electrical and Electronics",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype A",
+                "model_year": 2025,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-044",
+            "component": "Body Control Module",
+            "corrective_action": "Simulated corrective action: Review body controller response timing",
+            "issue_description": "Synthetic investigation: Exterior lighting responds slowly to valid control requests.",
+            "issue_title": "Delayed exterior lighting response",
+            "operating_conditions": "Repeated lighting operation",
+            "root_cause": "Confirmed within fictional scenario: Simulated controller scheduling delay",
+            "root_cause_status": "confirmed",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "resolved",
+            "system": "Electrical and Electronics",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-045",
+            "component": "Infotainment",
+            "corrective_action": "Simulated corrective action: Review audio service diagnostics",
+            "issue_description": "Synthetic investigation: Audio output becomes unavailable during normal infotainment use.",
+            "issue_title": "Intermittent infotainment audio loss",
+            "operating_conditions": "Extended multimedia playback",
+            "root_cause": "Confirmed within fictional scenario: Simulated audio service resource conflict",
+            "root_cause_status": "confirmed",
+            "severity": "low",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "closed",
+            "system": "Electrical and Electronics",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype C",
+                "model_year": 2025,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-046",
+            "component": "Engine Control",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Engine idle speed fluctuates during stationary operation.",
+            "issue_title": "Unstable engine idle speed",
+            "operating_conditions": "Cold-start idle condition",
+            "root_cause": null,
+            "root_cause_status": "unknown",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "open",
+            "system": "Powertrain",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype C",
+                "model_year": 2025,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-047",
+            "component": "Transmission",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Gear engagement occurs later than expected after a valid request.",
+            "issue_title": "Delayed transmission gear engagement",
+            "operating_conditions": "Low-temperature startup",
+            "root_cause": "Simulated hypothesis: Simulated actuator response delay",
+            "root_cause_status": "hypothesized",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "Powertrain",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype D",
+                "model_year": 2025,
+                "vehicle_category": "N2"
+            }
+        },
+        {
+            "case_id": "INV-048",
+            "component": "Traction Motor",
+            "corrective_action": null,
+            "issue_description": "Synthetic investigation: Delivered motor torque differs from simulated requested torque.",
+            "issue_title": "Traction motor torque inconsistency",
+            "operating_conditions": "Electric vehicle acceleration test",
+            "root_cause": "Simulated hypothesis: Simulated torque estimation error",
+            "root_cause_status": "hypothesized",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "investigating",
+            "system": "Powertrain",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype F",
+                "model_year": 2026,
+                "vehicle_category": "N1"
+            }
+        },
+        {
+            "case_id": "INV-049",
+            "component": "Inverter",
+            "corrective_action": "Simulated corrective action: Evaluate inverter thermal performance",
+            "issue_description": "Synthetic investigation: Electric propulsion power decreases during sustained load operation.",
+            "issue_title": "Intermittent inverter power reduction",
+            "operating_conditions": "Extended uphill driving",
+            "root_cause": "Confirmed within fictional scenario: Simulated inverter thermal limitation",
+            "root_cause_status": "confirmed",
+            "severity": "high",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "resolved",
+            "system": "Powertrain",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        },
+        {
+            "case_id": "INV-050",
+            "component": "Driveline",
+            "corrective_action": "Simulated corrective action: Evaluate driveline assembly tolerances",
+            "issue_description": "Synthetic investigation: Vehicle vibration increases during moderate acceleration.",
+            "issue_title": "Driveline vibration during acceleration",
+            "operating_conditions": "Controlled acceleration test",
+            "root_cause": "Confirmed within fictional scenario: Simulated driveline alignment variation",
+            "root_cause_status": "confirmed",
+            "severity": "medium",
+            "source_type": "synthetic",
+            "standard_references": [],
+            "status": "closed",
+            "system": "Powertrain",
+            "vehicle": {
+                "make": "Synthetic Motors",
+                "model": "Prototype B",
+                "model_year": 2026,
+                "vehicle_category": "M1"
+            }
+        }
+    ],
+    "dataset_name": "Synthetic Automotive Investigation Dataset",
+    "dataset_version": "1.0.0",
+    "disclaimer": "All vehicles, incidents, root causes and corrective actions in this dataset are fictional and intended solely for capstone evaluation. Confirmed root causes refer only to simulated findings. Standard references are unverified candidates and do not establish regulatory compliance.",
+    "source_type": "synthetic"
+}

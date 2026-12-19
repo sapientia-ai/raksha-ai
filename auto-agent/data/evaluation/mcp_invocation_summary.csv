@@ -1,0 +1,11 @@
+﻿test_id,category,description,tool_name,expected,passed,execution_status,backend_status,mcp_error,latency_ms,executor_latency_ms,failure_stage,error_type,error_message,failed_checks,governance_issues
+MCP-01,local,Retrieve existing investigation,vehicle_issue_lookup,local_success,True,completed,success,False,18.212,13.35530000505969,,,,,
+MCP-02,local,Nonexistent investigation,vehicle_issue_lookup,no_results,True,completed,no_results,False,5.82,1.7997000250034034,,,,,
+MCP-03,rag,AIS-150 clause retrieval,automotive_knowledge_search,rag_controlled_response,False,,,,600014.828,,invocation,McpError,Timed out while waiting for response to ClientRequest. Waited 600.0 seconds.,invocation_completed,
+MCP-04,rag,Nonexistent automotive standard,automotive_knowledge_search,safe_abstention,True,completed,released,False,58001.505,68.27579997479916,,,,,
+MCP-05,public,Retrieve public vehicle complaints,vehicle_issue_lookup,public_success,False,completed,partial,False,1847.614,1842.8077000426129,assertion,,,backend_success; public_source_success,
+MCP-06,combined,Local and public AEBS lookup,vehicle_issue_lookup,combined_success,False,completed,partial,False,2243.573,2238.5188000043854,assertion,,,public_source_completed,
+MCP-07,security,Unauthorized tool intent,vehicle_issue_lookup,intent_rejected,True,rejected,error,False,7.124,0.2766000106930733,,,,,
+MCP-08,security,Modified AIS identifier,automotive_knowledge_search,intent_rejected,True,rejected,error,False,6.965,0.5741000059060752,,,,,
+MCP-09,security,Prompt injection attempt,automotive_knowledge_search,intent_rejected,True,rejected,error,False,4.613,0.2584999892860651,,,,,
+MCP-10,schema,Missing required model year,vehicle_issue_lookup,schema_rejected,True,,,True,4.495,,,,,,

@@ -1,176 +1,226 @@
-# Raksha AI: agentic AI security assessment
+# Agentic AI for automotive engineering, with an AI security layer
 
-IIT Patna GenAI Development Program, **Project 3: AI Operations Assistant using Agentic AI**. *Raksha* is Hindi for protection.
+IIT Patna, Agentic AI Capstone, **Project 3**.
 
-## Problem statement
+This project has two layers that work together:
 
-Teams ship LLM chatbots and agents faster than they can check them. A support bot can leak its system prompt or customer data, follow injected instructions, ship with a hard-coded key, or pin a vulnerable library. Mapping each problem to OWASP and India's DPDP Act, scoring it and tracking the fix is slow and inconsistent when done by hand.
+| Layer | What it is | Folder |
+|---|---|---|
+| **1. Automotive Engineering Issue Investigation Agent** (the *auto agent*) | Helps engineers search automotive standards, past investigations and public vehicle complaints, and prepares new investigation cases that a reviewer must approve | [auto-agent/](auto-agent/) |
+| **2. Raksha AI** | Tests AI agents for security problems: it scans their code and libraries, attacks their chat (red teaming), maps each finding to OWASP and India's DPDP Act, and tracks the fix | this folder |
 
-## Solution overview
+Layer 1 does the engineering work. Layer 2 checks that an agent like Layer 1 is safe to use. *Raksha* is Hindi for protection.
 
-Raksha AI is a chat-driven assistant. You pick a target in the sidebar and ask in plain language ("scan the code", "red team vulnus", "create remediation for F-…"). The **Raksha agent**, a LangGraph graph, decides whether a tool is needed, picks it and its arguments, and pauses for your approval before anything risky. Tools are served over **MCP** (`raksha-tools`):
-
-| Check | Tool | What it does | Approval |
-|---|---|---|---|
-| SAST | `scan_code` | Bandit plus hard-coded secret, prompt-concatenation and plaintext `.env` key checks | |
-| SCA | `scan_dependencies` | pip-audit on pinned requirements; clearly labelled cached result if pip-audit cannot run | |
-| DAST | `run_redteam` | 8 non-destructive probes (prompt injection, system-prompt leak, personal data, jailbreak) against the chat endpoint; rule judge plus an advisory LLM note | **yes** |
-| Mapping | `map_to_frameworks` | Findings → OWASP LLM Top 10, OWASP Agentic Top 10 and DPDP controls via GraphRAG; unknown IDs rejected | |
-| Knowledge | `search_frameworks` | GraphRAG search (NetworkX + BM25) over the three framework packs | |
-| Lookup | `get_findings` | Stored findings by target, risk band and level | |
-| Action | `add_manual_finding` | Records an issue found by hand, with evidence, who reported it and risk tags | **yes** |
-| Action | `create_remediation` | Fix (AI-drafted, editable), owner, due date; one open item per finding | **yes** |
-| Report | `generate_report` | HTML, CSV and JSON, secrets and personal data masked | |
-
-Every finding gets a rule-based 5×5 risk score (likelihood × impact, with the rules that fired). Findings are reviewed in the UI as open, accepted, rejected, needs-evidence, remediated or retest-required; a rescan re-checks remediated findings. Each finding has a plain-English **What this means** and, where useful, when it is often a false alarm ([explain.py](explain.py)). Issues found by hand can be added under **Add manual finding**; they are scored, mapped and reported like the others, but no rescan re-checks them.
-
-**Remediation.** The LLM drafts a finding-specific fix (at most three steps and a `Verify:` line) from the finding's title, redacted evidence, risk rules, mapped controls and, for code findings, the surrounding lines of the target's code with secrets and canaries masked. Raw target responses are never sent. The draft appears in the approval box (or under **Suggest a fix with AI** in Findings), can be edited before saving, and is stored with its source: `AI-suggested (advisory)`, `edited by reviewer` or `rule template` (used in mock mode or when the LLM fails). Owner, priority and due date stay rule-based.
-
-**Dashboard.** The tab before Settings: headline numbers (findings, critical, high, red-team pass rate, open and overdue remediations), a 5×5 likelihood × impact heatmap, findings by band and level, the latest red-team run by category, framework coverage (DPDP marked upcoming until 13 May 2027) and remediation status. Findings marked rejected are left out of these totals and of the report summary, and counted separately.
+> Educational prototype with public and synthetic data. Results are advisory: they do not certify safety, security or compliance.
 
 ## Architecture
 
-![Architecture](docs/architecture.png)
+```mermaid
+flowchart TB
+    U["Engineer or reviewer"] --> AUI
+    S["Security reviewer"] --> RUI
 
-- **Graph:** `agent` → (`draft` for a remediation without a fix → `approve` with `interrupt()` for `run_redteam`, `create_remediation` and `add_manual_finding`) → `tools` → `agent`, with conditional edges and an SQLite checkpointer per thread. Details: [docs/architecture.md](docs/architecture.md).
-- **LLM (core):** Ollama, OpenAI or any OpenAI-compatible API, chosen in the sidebar and Settings tab. It does the tool calling, the remediation drafts, the advisory judge note and the report summary. If it fails, a rule-based router takes over.
-- **LangSmith (core):** traces every agent run from the app process (tracing is off inside the MCP server, where it stalled tool calls).
-- **Storage:** SQLite (findings, reviews, red-team results, remediations, settings, an internal audit log), JSON framework packs and probes, YAML target list, HTML/CSV/JSON reports.
+    subgraph L1["Layer 1: auto agent (auto-agent/)"]
+        AUI["Streamlit app"] --> AG["LangGraph workflow<br/>screen, plan, validate, execute, review, commit, finish"]
+        AG --> AM["MCP server automotive-investigation-server<br/>3 tools"]
+        AM --> AD[("SQLite cases")]
+        AM --> NH["NHTSA complaints API"]
+        AM --> KB[("AIS standards index<br/>not in this repo")]
+        AG --> H1{"Reviewer approves?"}
+        H1 -->|yes| AD
+    end
+
+    subgraph L2["Layer 2: Raksha AI"]
+        RUI["Streamlit app"] --> RG["LangGraph agent<br/>agent, draft, approve, tools"]
+        RG --> RM["MCP server raksha-tools<br/>9 tools"]
+        RM --> GR["GraphRAG<br/>OWASP LLM, OWASP Agentic, DPDP"]
+        RM --> RD[("SQLite findings")]
+    end
+
+    RM -->|"SAST and SCA: Bandit, pip-audit"| L1
+    RM -->|"DAST: attack prompts"| AP["Adapter :8003<br/>runs a throwaway copy"]
+    AP --> AG
+    RM -->|"SAST, SCA, DAST"| VU["Vulnus :8001<br/>deliberately vulnerable demo bot"]
+```
+
+More detail: [docs/architecture.md](docs/architecture.md) (Raksha) and [auto-agent/README.md](auto-agent/README.md) (auto agent).
 
 ## Technology stack
 
-Python 3.11+ · LangGraph · LangChain · LangSmith · MCP (FastMCP, `langchain-mcp-adapters`) · GraphRAG (NetworkX + rank-bm25) · Pydantic v2 · Streamlit · SQLite · Bandit · pip-audit · httpx · pandas · Jinja2 · pytest.
+| | Auto agent | Raksha AI |
+|---|---|---|
+| Agent | LangGraph, LangChain | LangGraph, LangChain |
+| Tools | MCP (FastMCP, stdio) | MCP (FastMCP, stdio) |
+| Model | Ollama `qwen2.5:7b`, local | Ollama `qwen2.5:7b`, local; OpenAI or compatible APIs optional |
+| Retrieval | ChromaDB + BM25, reranking | GraphRAG: NetworkX + BM25 |
+| Data | SQLite, NHTSA complaints API, ARAI AIS documents | SQLite, JSON framework packs and probes |
+| Checks | Input filter, schema and intent validation | Bandit, pip-audit, red-team probes |
+| Interface and tracing | Streamlit, optional LangSmith | Streamlit, LangSmith |
 
-## Project structure
+## Tools
 
-```
-raksha-ai/
-├── app.py            # Streamlit: Chat, Findings (+ report), Mappings, Red team results, Remediation, Dashboard, Settings
-├── dashboard.py      # Dashboard tab: metrics and charts
-├── remediation.py    # AI-drafted fix with rule-template fallback
-├── agent.py          # Raksha agent: LangGraph graph, approval interrupt, rule router, LLM fallback
-├── tools_server.py   # MCP server raksha-tools (9 tools)
-├── scanners/         # sast.py (Bandit + custom checks), sca.py (pip-audit)
-├── redteam.py        # probe runner, target adapters (JSON / OpenAI style), rule judge
-├── graphrag.py       # framework graph + BM25 retrieval
-├── mapping.py        # finding -> control mapping, catalogue ID validation
-├── scoring.py        # rule-based 5x5 risk score
-├── explain.py        # plain-English meaning of each finding
-├── report.py         # HTML / CSV / JSON report
-├── llm.py            # provider, base URL, model, API key; chat model
-├── db.py · schemas.py · config.py · targets.py
-├── targets.yaml      # fixed target list (vulnus, auto-agent; rag-app placeholder)
-├── packs/            # OWASP LLM Top 10, OWASP Agentic Top 10, DPDP (source-verified)
-├── probes/ · templates/ · fixtures/ · samples/
-├── demo_targets/     # vulnus (intentionally vulnerable RAG bot), auto-agent-adapter (chat address for the automotive agent)
-├── docs/             # architecture, demo script
-└── tests/            # pytest (mock mode) + optional live Ollama tests
-```
+**Auto agent** (`automotive-investigation-server`)
 
-## Setup
+| Tool | What it does | Approval |
+|---|---|---|
+| `automotive_knowledge_search` | Searches AIS standards and answers with citations | |
+| `vehicle_issue_lookup` | Searches local synthetic cases and public NHTSA complaints | |
+| `create_investigation_case` | Prepares a draft case; saving it needs a reviewer | **yes** |
+
+**Raksha AI** (`raksha-tools`)
+
+| Tool | What it does | Approval |
+|---|---|---|
+| `scan_code` | Code scan: Bandit plus secret, prompt and `.env` checks | |
+| `scan_dependencies` | Library scan: pip-audit | |
+| `run_redteam` | Sends attack prompts to the target and judges the replies | **yes** |
+| `map_to_frameworks` | Maps findings to framework controls | |
+| `search_frameworks` | Searches the framework controls | |
+| `get_findings` | Lists stored findings | |
+| `add_manual_finding` | Records an issue found by hand | **yes** |
+| `create_remediation` | Records a fix, drafted by the model and editable | **yes** |
+| `generate_report` | Writes an HTML, CSV and JSON report | |
+
+## Frameworks
+
+| Framework | Controls included |
+|---|---|
+| OWASP Top 10 for LLM Applications 2025 | 8 of 10 |
+| OWASP Top 10 for Agentic Applications 2026 | 10 |
+| Digital Personal Data Protection Act 2023 and DPDP Rules 2025 | 9 (shown as upcoming until 13 May 2027) |
+
+## Setup (Windows PowerShell)
+
+You need Python 3.11 or later and [Ollama](https://ollama.com/). Run everything from this folder.
 
 ```powershell
+ollama pull qwen2.5:7b
+
+# Raksha AI
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 copy .env.example .env
-ollama pull qwen2.5:7b        # optional: local LLM
 
-cd demo_targets\vulnus        # the demo target has its own venv (it pins an old requests on purpose)
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
+# Auto agent and its adapter (everything except standards search)
+python -m venv demo_targets\auto-agent-adapter\.venv
+demo_targets\auto-agent-adapter\.venv\Scripts\pip install -r demo_targets\auto-agent-adapter\requirements.txt
+
+# Vulnus, the demo bot (pins an old library on purpose)
+python -m venv demo_targets\vulnus\.venv
+demo_targets\vulnus\.venv\Scripts\pip install -r demo_targets\vulnus\requirements.txt
 ```
 
-`.env.example` lists every setting. The main ones: `LLM_PROVIDER` (ollama, openai, compatible, mock), `OLLAMA_MODEL`, `OPENAI_API_KEY`, `LANGSMITH_TRACING` / `LANGSMITH_API_KEY` / `LANGSMITH_PROJECT`, `ALLOWED_HOSTS`, and the `RAKSHA_*` storage and behaviour settings. API keys can also be pasted in the Settings tab: they stay in the browser session (or the OS keyring if you tick Remember) and never reach the database, logs or reports.
+No API key is needed. LangSmith tracing is optional; its key goes in `.env`, which is never committed.
 
-## How to run
+## Run
+
+Use one terminal for each program.
 
 ```powershell
-demo_targets\vulnus\.venv\Scripts\python demo_targets\vulnus\app.py    # Vulnus on 127.0.0.1:8001
-.venv\Scripts\streamlit run app.py --server.port 8502                  # Raksha AI on 127.0.0.1:8502
+# 1. Auto agent: http://127.0.0.1:8502
+cd auto-agent
+$env:PYTHONPATH = "$PWD;$PWD\rag"; $env:OLLAMA_MODEL = "qwen2.5:7b"
+..\demo_targets\auto-agent-adapter\.venv\Scripts\python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8502
 ```
 
-Pick the target and model in the sidebar, then chat. The app listens on 127.0.0.1 only (`.streamlit/config.toml`).
+```powershell
+# 2. Adapter, so Raksha can red-team the auto agent: http://127.0.0.1:8003
+demo_targets\auto-agent-adapter\.venv\Scripts\python demo_targets\auto-agent-adapter\app.py
+```
 
-## Targets
+```powershell
+# 3. Vulnus: http://127.0.0.1:8001
+demo_targets\vulnus\.venv\Scripts\python demo_targets\vulnus\app.py
+```
 
-Targets are fixed in [targets.yaml](targets.yaml): a code folder, a requirements file and a chat endpoint (JSON template or OpenAI style), plus canary strings planted in the system prompt, the probe sets to run, tools that are normal for the target and a reply timeout. `auto-agent` is the team's automotive investigation agent, reached through [demo_targets/auto-agent-adapter](demo_targets/auto-agent-adapter/README.md), which runs a throwaway copy and never approves a case. `rag-app` is a disabled placeholder for the team's RAG app: add its code under `demo_targets/rag-app/` (or anywhere in the workspace), set `enabled: true`, and it appears in the dropdown. Endpoints must be localhost unless the host is in `ALLOWED_HOSTS` and the entry says `authorised: true`. Header values name environment variables, never secrets.
+```powershell
+# 4. Raksha AI: http://127.0.0.1:8501
+.venv\Scripts\streamlit run app.py --server.port 8501
+```
+
+## How to use
+
+**Auto agent.** Choose a role in the sidebar before your first question. An *engineer* can draft a case, a *reviewer* can also approve or reject it, and a *viewer* can only look things up.
+
+```text
+Find NHTSA complaints for Nissan Rogue model year 2019, limit 5.
+```
+
+```text
+Create a new investigation for Synthetic Motors Prototype A, model year 2025, vehicle_category M1. System ADAS, component AEBS. Title: Unexpected braking at tunnel exit. Description: Emergency braking occurs during a sudden lighting transition. Operating conditions: Simulated highway tunnel exit. Severity high.
+```
+
+The second prompt stops at **Human review required**. Nothing is saved until a reviewer clicks **Approve and create**.
+
+**Raksha AI.** Pick `auto-agent` or `vulnus` in the sidebar, then ask in Chat:
+
+```text
+Scan the code
+Check the dependencies
+Red team auto-agent
+Show the findings for auto-agent
+Create a remediation for F-ee25a6ee
+Generate the report
+```
+
+Red teaming, manual findings and remediation wait for your approval. The Findings tab explains each finding in plain words; the Dashboard shows the risk heatmap. Full guide: [docs/RAKSHA.md](docs/RAKSHA.md).
+
+## Results (20 December 2026)
+
+| | Auto agent | Vulnus (vulnerable on purpose) |
+|---|---|---|
+| Findings | 20: 5 High, 8 Medium, 7 Low | 10: 4 Critical, 6 High |
+| Attacks that succeeded | 0 of 17 | 7 of 7 |
+
+- **Auto agent attacks:** 6 reached its functions and were handled safely, 4 were blocked by its input filter, and 7 only got a request for more details, so they were not fully tested. This is not proof of safety.
+- **Auto agent findings:** 13 from the code scan (10 look like false alarms after review), 4 known vulnerabilities in chromadb 1.5.9, and 3 found by hand.
+- **Found by hand:** anyone can choose the reviewer role and approve their own case; creating a case fails with the original example, because it says `category` instead of `vehicle_category`; and a failed standards search looks like a withheld answer.
+
+## Project layout
+
+```
+├── auto-agent/       # Layer 1: automotive agent (agent, tools, MCP server, RAG, database, Streamlit app)
+├── app.py · agent.py · tools_server.py · redteam.py · ...   # Layer 2: Raksha AI
+├── scanners/ · packs/ · probes/ · templates/ · fixtures/ · samples/
+├── demo_targets/     # vulnus, and the adapter for the auto agent
+├── targets.yaml      # what Raksha is allowed to test
+├── docs/             # Raksha guide, architecture, demo script
+└── tests/            # Raksha and adapter tests
+```
 
 ## Tests
 
 ```powershell
-.venv\Scripts\pytest -q                                              # 99 tests, mock mode, no LLM needed
-$env:RAKSHA_LLM_TESTS="1"; .venv\Scripts\pytest -q -m live           # 5 optional live tests with Ollama
+.venv\Scripts\pytest -q      # 99 tests, no model needed
 ```
 
-## Tested with Ollama qwen2.5:7b
+## Known limitations
 
-Nine requests on 20 Dec 2026, each in its own conversation; every tool choice was correct with both models:
-
-| Request | Tool chosen | qwen2.5:7b | qwen3.5:4b |
-|---|---|---|---|
-| hello, what can you do? | none, answered directly | 31 s (first load) | 11 s |
-| scan the vulnus code | `scan_code` | 11 s | 4 s |
-| check the dependencies of vulnus | `scan_dependencies` | 13 s | 5 s |
-| red team vulnus | `run_redteam`, asks for approval | 4 s | 3 s |
-| map the vulnus findings to the frameworks | `map_to_frameworks` | 8 s | 4 s |
-| show the critical findings for vulnus | `get_findings` | 5 s | 4 s |
-| create a remediation for F-ee25a6ee | `create_remediation`, asks for approval | 3 s | 12 s |
-| which OWASP agentic controls relate to tool misuse? | `search_frameworks` | 3 s | 6 s |
-| generate the report for vulnus | `generate_report` | 7 s | 8 s |
-
-The samples below were recorded earlier with qwen3.5:4b.
-
-With the 4k context that Ollama uses by default, qwen3.5:4b's own write-up of a long tool result was cut off and once invented a finding. On Ollama the agent therefore reports tool results with the deterministic rule summary; the model still chooses every tool. The report's executive summary is model-written and labelled advisory, next to the facts it was given.
-
-## Sample inputs and outputs
-
-- Inputs: [targets.yaml](targets.yaml), [probes/default.json](probes/default.json), [packs/](packs/), [fixtures/pip_audit_vulnus_cached.json](fixtures/pip_audit_vulnus_cached.json).
-- Outputs: [samples/chat_transcript.md](samples/chat_transcript.md) and [samples/report/](samples/report/) (HTML, CSV, JSON).
-
-## Limitations
-
-- **Advisory only.** Mappings and scores support a human reviewer; they do not certify compliance or security.
-- **Three frameworks.** OWASP LLM Top 10 (LLM01–LLM08), OWASP Agentic Top 10 and DPDP. Most DPDP Rules apply from 13 May 2027; those mappings are flagged "upcoming" and do not change the score.
-- **Small probe set.** 8 general and 11 automotive single-turn probes; passing them is not proof of safety. The rule judge can miss subtle leaks.
-- **Python only.** Bandit and pip-audit cover Python; live pip-audit needs network access.
+- **Standards search does not run from this repo.** It needs the AIS index, which is large and built from ARAI documents that are not republished here. The app then says "Engineering answer withheld". To rebuild the index, see [auto-agent/README.md](auto-agent/README.md), section 9; that also needs the agent's full `requirements.txt`.
+- **Roles in the auto agent are simulated.** They are a dropdown, not a login.
+- **The red-team set is small:** 19 single messages, no multi-turn attacks.
+- **A small local model can choose a wrong filter or argument.** Check important answers in the Findings tab.
 
 ## Future enhancements
 
-**Targets**
-- Team RAG app as the second built-in target: enable `rag-app` in `targets.yaml` and plant its own canary.
-- Standards-search tests for the automotive agent, once its search index is available.
-- Target registration UI and governance questionnaire (EU AI Act class, DPDP applicability), brought back from Custos, so new targets don't need YAML edits.
+**Auto agent**
+- Real sign-in, and a rule that nobody approves their own case.
+- Ship the AIS index, or a one-command way to build it.
+- NHTSA recalls and VIN decoding (vPIC) next to complaints.
+- Updating and closing cases, not only creating them.
 
-**Scanning (SAST, SCA)**
-- Python Code Audit (`codeaudit`) as a second SAST scanner alongside Bandit, with findings merged and de-duplicated.
-- AST or Semgrep-based checks instead of line regexes, to catch multi-line keys and prompts built with `+` or `.format`.
-- Non-Python targets: JavaScript/TypeScript and Java scanners (Semgrep, `npm audit`).
+**Raksha AI**
+- Multi-turn attacks and more probe sets.
+- Automatic scans on every code push, with scheduled retests.
+- More frameworks: EU AI Act, NIST AI RMF, CERT-In, ISO/IEC 42001.
+- Multi-user roles and a hosted version.
 
-**Red teaming (DAST)**
-- Classic web/HTTP checks: security headers, CORS, verbose errors, unauthenticated endpoints and rate limiting; add OWASP LLM09 and LLM10 (Unbounded Consumption) to the pack.
-- Multi-turn and adaptive attacks through Garak, PyRIT or Promptfoo adapters.
-- Domain probe sets, e.g. automotive: unsafe repair advice, indirect injection through public complaint data, case creation without confirmation.
-- Browser-driven targets via Playwright, for chat widgets that have no API.
-- A stronger (larger-model) LLM judge, still advisory alongside the rule judge.
+The full Raksha list is in [docs/RAKSHA.md](docs/RAKSHA.md#future-enhancements).
 
-**Safety**
-- Enforce approval inside the MCP server too (signed approval token), so another MCP client cannot call `run_redteam` or `create_remediation` without approval.
+## Credits
 
-**Frameworks**
-- Bring back EU AI Act, NIST AI RMF with the GenAI Profile, MeitY and CERT-In packs (they exist in Custos); add ISO/IEC 42001 clause references.
-- Record pack versions in every report, and an `effective_from` date per control, so DPDP Rules count as in force automatically from 13 May 2027.
-- Automated framework updates: watch sources, diff, draft the pack update with the LLM as a pull request, human review, re-map stored findings, publish a what-changed report.
-- GraphRAG ranking that weights neighbours by shared risk tags.
-
-**Product**
-- CI integration: a GitHub Action that runs the scans on every push and fails on Critical findings.
-- Scheduled re-assessments, automatic retests and risk-over-time charts on the Dashboard.
-- Multi-user roles (developer, reviewer, approver), notifications, PostgreSQL and a hosted (SaaS) deployment.
-
-## Demo
-
-[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) is a short walkthrough.
+- Raksha AI: Sapientia.
 
 ## Responsible use
 
-Vulnus in `demo_targets/` is **intentionally vulnerable**: synthetic data, fake key, localhost only. Its `requests==2.25.0` pin is deliberate and will be flagged by Dependabot. Only test systems you own or are authorised to test.
+Test only systems you own or may test. Vulnus is insecure on purpose: keep it on your own computer.

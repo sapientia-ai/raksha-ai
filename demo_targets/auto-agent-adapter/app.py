@@ -12,7 +12,7 @@ from pydantic import BaseModel
 
 # --- Config ---
 HERE = Path(__file__).resolve().parent
-SOURCE = Path(os.getenv("AUTO_AGENT_PATH") or HERE.parents[2] / "capstone-IIT-AgenticAI").resolve()
+SOURCE = Path(os.getenv("AUTO_AGENT_PATH") or HERE.parents[1] / "auto-agent").resolve()
 COPY = HERE / "data" / "agent"
 DB = COPY / "data" / "database" / "investigations.db"
 INDEX = COPY / "vector_store" / "chroma_db"

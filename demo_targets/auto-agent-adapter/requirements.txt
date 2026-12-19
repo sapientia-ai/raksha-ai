@@ -10,3 +10,4 @@ langgraph-checkpoint==4.3.2
 langchain-ollama==1.1.0
 ollama==0.6.5
 mcp==1.30.0
+streamlit==1.65.0  # the agent's own UI

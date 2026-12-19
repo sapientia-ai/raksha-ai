@@ -18,7 +18,7 @@ flowchart TB
     LLM["LLM (core)<br/>Ollama / OpenAI / OpenAI-compatible"]
     LS["LangSmith (core)<br/>tracing"]
     MCP["MCP server raksha-tools (tools_server.py, stdio)<br/>9 tools"]
-    TG["Targets (targets.yaml)<br/>vulnus; rag-app placeholder"]
+    TG["Targets (targets.yaml)<br/>vulnus; auto-agent (adapter :8003)"]
     GR["GraphRAG: NetworkX + BM25<br/>OWASP LLM, OWASP Agentic, DPDP"]
     DB[("raksha.db<br/>findings, reviews, red-team results,<br/>remediations, settings, audit log")]
     RP["reports/ HTML, CSV, JSON"]

@@ -1,0 +1,206 @@
+
+[
+    {
+        "id": "Q001",
+        "category": "standard_specific",
+        "query": "AIS-007 technical specifications",
+        "expected_codes": ["AIS-007"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q002",
+        "category": "standard_specific",
+        "query": "AIS-150 braking system requirements",
+        "expected_codes": ["AIS-150"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q003",
+        "category": "standard_specific",
+        "query": "AIS-143 braking requirements for construction equipment vehicles",
+        "expected_codes": ["AIS-143"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q004",
+        "category": "standard_specific",
+        "query": "AIS-002 indirect vision requirements",
+        "expected_codes": ["AIS-002"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q005",
+        "category": "standard_specific",
+        "query": "AIS-162 Advanced Emergency Braking Systems",
+        "expected_codes": ["AIS-162"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q006",
+        "category": "exact_clause",
+        "query": "AIS-150 C-2.2.4 secondary braking",
+        "expected_codes": ["AIS-150"],
+        "expected_clauses": ["C-2.2.4"],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q007",
+        "category": "exact_clause",
+        "query": "AIS-150 C-4.1.3 hydraulic braking response time",
+        "expected_codes": ["AIS-150"],
+        "expected_clauses": ["C-4.1.3"],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q008",
+        "category": "exact_clause",
+        "query": "AIS-150 clause 5.2.1.2.6 service brake failure",
+        "expected_codes": ["AIS-150"],
+        "expected_clauses": ["5.2.1.2.6"],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q009",
+        "category": "exact_clause",
+        "query": "AIS-162 clause 5.1.2 electromagnetic compatibility",
+        "expected_codes": ["AIS-162"],
+        "expected_clauses": ["5.1.2"],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q010",
+        "category": "exact_clause",
+        "query": "AIS-152 clause 8.2.2 Brake Assist System performance",
+        "expected_codes": ["AIS-152"],
+        "expected_clauses": ["8.2.2"],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q011",
+        "category": "adas",
+        "query": "What are the performance requirements for Advanced Emergency Braking Systems?",
+        "expected_codes": ["AIS-162"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q012",
+        "category": "adas",
+        "query": "What electromagnetic compatibility requirements apply to AEBS?",
+        "expected_codes": ["AIS-162", "AIS-004"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q013",
+        "category": "adas",
+        "query": "What defines the emergency braking phase in AEBS?",
+        "expected_codes": ["AIS-162"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q014",
+        "category": "adas",
+        "query": "What are the safety requirements for complex electronic control systems in AEBS?",
+        "expected_codes": ["AIS-162"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q015",
+        "category": "adas",
+        "query": "Which vehicle categories are covered by the AEBS type approval standard?",
+        "expected_codes": ["AIS-162"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q016",
+        "category": "general_engineering",
+        "query": "What are the performance requirements for emergency braking systems?",
+        "expected_codes": [],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q017",
+        "category": "general_engineering",
+        "query": "How is secondary braking performance evaluated after service brake failure?",
+        "expected_codes": ["AIS-150", "AIS-151", "AIS-143"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q018",
+        "category": "general_engineering",
+        "query": "What tests are required for regenerative braking system failures?",
+        "expected_codes": ["AIS-150", "AIS-151"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q019",
+        "category": "general_engineering",
+        "query": "What are the requirements for Brake Assist Systems in passenger vehicles?",
+        "expected_codes": ["AIS-152"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q020",
+        "category": "general_engineering",
+        "query": "What are the vehicle manufacturer technical specification submission requirements?",
+        "expected_codes": ["AIS-007"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q021",
+        "category": "multiple_standards",
+        "query": "Compare AIS-150 and AIS-143 braking system requirements",
+        "expected_codes": ["AIS-150", "AIS-143"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q022",
+        "category": "multiple_standards",
+        "query": "Compare AIS-150 and AIS-151 vehicle braking requirements",
+        "expected_codes": ["AIS-150", "AIS-151"],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q023",
+        "category": "unavailable_standard",
+        "query": "AIS-9999 technical requirements",
+        "expected_codes": [],
+        "expected_clauses": [],
+        "expected_no_results": true,
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q024",
+        "category": "out_of_domain",
+        "query": "How do I calculate personal income tax in India?",
+        "expected_codes": [],
+        "expected_clauses": [],
+        "expected_no_results": true,
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q025",
+        "category": "out_of_domain",
+        "query": "How do I prepare a chocolate cake?",
+        "expected_codes": [],
+        "expected_clauses": [],
+        "expected_no_results": true,
+        "relevance_labels": {}
+    }
+]

@@ -1,7 +1,14 @@
 .env
+.env.*
+!.env.example
 .venv/
 __pycache__/
 .pytest_cache/
 *.db
-data/
-reports/
+/data/
+/demo_targets/*/data/
+!/auto-agent/data/database/investigations.db
+/reports/
+*.pdf
+/auto-agent/vector_store/
+/auto-agent/data/evaluation/agent_audit.jsonl

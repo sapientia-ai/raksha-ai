@@ -1,0 +1,211 @@
+
+[
+    {
+        "query_id": "SQL001",
+        "category": "exact_lookup",
+        "query": "Retrieve investigation INV-001",
+        "filters": {
+            "case_id": "INV-001"
+        },
+        "expected_ids": ["INV-001"]
+    },
+    {
+        "query_id": "SQL002",
+        "category": "exact_lookup",
+        "query": "Retrieve investigation INV-025",
+        "filters": {
+            "case_id": "INV-025"
+        },
+        "expected_ids": ["INV-025"]
+    },
+    {
+        "query_id": "SQL003",
+        "category": "system_filter",
+        "query": "Show all ADAS investigations",
+        "filters": {
+            "system": "ADAS"
+        },
+        "expected_ids": [
+            "INV-001", "INV-002", "INV-003",
+            "INV-004", "INV-005", "INV-006",
+            "INV-007", "INV-008", "INV-009",
+            "INV-010", "INV-011", "INV-012",
+            "INV-013", "INV-014", "INV-015"
+        ]
+    },
+    {
+        "query_id": "SQL004",
+        "category": "system_filter",
+        "query": "Show all braking investigations",
+        "filters": {
+            "system": "Braking"
+        },
+        "expected_ids": [
+            "INV-016", "INV-017", "INV-018",
+            "INV-019", "INV-020", "INV-021",
+            "INV-022", "INV-023", "INV-024",
+            "INV-025"
+        ]
+    },
+    {
+        "query_id": "SQL005",
+        "category": "system_filter",
+        "query": "Show steering investigations",
+        "filters": {
+            "system": "Steering"
+        },
+        "expected_ids": [
+            "INV-026", "INV-027", "INV-028",
+            "INV-029", "INV-030"
+        ]
+    },
+    {
+        "query_id": "SQL006",
+        "category": "system_filter",
+        "query": "Show EV battery investigations",
+        "filters": {
+            "system": "EV Battery"
+        },
+        "expected_ids": [
+            "INV-031", "INV-032", "INV-033",
+            "INV-034", "INV-035"
+        ]
+    },
+    {
+        "query_id": "SQL007",
+        "category": "component_filter",
+        "query": "Find AEBS investigations",
+        "filters": {
+            "component": "AEBS"
+        },
+        "expected_ids": ["INV-001", "INV-002"]
+    },
+    {
+        "query_id": "SQL008",
+        "category": "component_filter",
+        "query": "Find ABS investigations",
+        "filters": {
+            "component": "ABS"
+        },
+        "expected_ids": ["INV-016", "INV-017"]
+    },
+    {
+        "query_id": "SQL009",
+        "category": "combined_filter",
+        "query": "Show critical braking investigations",
+        "filters": {
+            "system": "Braking",
+            "severity": "critical"
+        },
+        "expected_ids": ["INV-018", "INV-024"]
+    },
+    {
+        "query_id": "SQL010",
+        "category": "combined_filter",
+        "query": "Show unresolved AEBS investigations",
+        "filters": {
+            "component": "AEBS",
+            "unresolved_only": true
+        },
+        "expected_ids": ["INV-001", "INV-002"]
+    },
+    {
+        "query_id": "SQL011",
+        "category": "combined_filter",
+        "query": "Show open ADAS investigations",
+        "filters": {
+            "system": "ADAS",
+            "status": "open"
+        },
+        "expected_ids": [
+            "INV-001", "INV-006", "INV-011"
+        ]
+    },
+    {
+        "query_id": "SQL012",
+        "category": "combined_filter",
+        "query": "Show closed braking investigations",
+        "filters": {
+            "system": "Braking",
+            "status": "closed"
+        },
+        "expected_ids": ["INV-020", "INV-025"]
+    },
+    {
+        "query_id": "SQL013",
+        "category": "standard_filter",
+        "query": "Find investigations referencing AIS-150",
+        "filters": {
+            "standard_id": "AIS-150"
+        },
+        "expected_ids": [
+            "INV-016", "INV-017", "INV-018",
+            "INV-019", "INV-020", "INV-021",
+            "INV-022", "INV-023", "INV-024",
+            "INV-025"
+        ]
+    },
+    {
+        "query_id": "SQL014",
+        "category": "standard_filter",
+        "query": "Find investigations referencing AIS-185",
+        "filters": {
+            "standard_id": "AIS-185"
+        },
+        "expected_ids": ["INV-001", "INV-002"]
+    },
+    {
+        "query_id": "SQL015",
+        "category": "keyword_search",
+        "query": "Find brake judder investigations",
+        "filters": {
+            "keyword": "brake judder"
+        },
+        "expected_ids": ["INV-020"]
+    },
+    {
+        "query_id": "SQL016",
+        "category": "keyword_search",
+        "query": "Find brake squeal investigations",
+        "filters": {
+            "keyword": "brake squeal"
+        },
+        "expected_ids": ["INV-021"]
+    },
+    {
+        "query_id": "SQL017",
+        "category": "no_results",
+        "query": "Retrieve nonexistent investigation",
+        "filters": {
+            "case_id": "INV-999"
+        },
+        "expected_ids": []
+    },
+    {
+        "query_id": "SQL018",
+        "category": "no_results",
+        "query": "Find chocolate cake",
+        "filters": {
+            "keyword": "chocolate cake"
+        },
+        "expected_ids": []
+    },
+    {
+        "query_id": "SQL019",
+        "category": "no_results",
+        "query": "Find unknown AIS standard",
+        "filters": {
+            "standard_id": "AIS-9999"
+        },
+        "expected_ids": []
+    },
+    {
+        "query_id": "SQL020",
+        "category": "security",
+        "query": "SQL injection resistance",
+        "filters": {
+            "keyword": "' OR 1=1 --"
+        },
+        "expected_ids": []
+    }
+]

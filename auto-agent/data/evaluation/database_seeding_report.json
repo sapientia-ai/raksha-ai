@@ -1,0 +1,68 @@
+{
+    "seed_version": "1.0.0",
+    "dataset_version": "1.0.0",
+    "database_path": "data/database/investigations.db",
+    "seeding_status": "already_seeded",
+    "transaction_status": "committed",
+    "dataset_case_count": 50,
+    "statistics": {
+        "vehicles_inserted": 0,
+        "vehicles_reused": 50,
+        "systems_inserted": 0,
+        "systems_reused": 50,
+        "cases_inserted": 0,
+        "cases_unchanged": 50,
+        "references_inserted": 0,
+        "references_unchanged": 12
+    },
+    "before_counts": {
+        "vehicles": 6,
+        "vehicle_systems": 44,
+        "investigation_cases": 50,
+        "case_standard_references": 12
+    },
+    "after_counts": {
+        "vehicles": 6,
+        "vehicle_systems": 44,
+        "investigation_cases": 50,
+        "case_standard_references": 12
+    },
+    "validation": {
+        "verified_case_count": 50,
+        "verified_reference_count": 12,
+        "system_distribution": {
+            "ADAS": 15,
+            "Braking": 10,
+            "Steering": 5,
+            "EV Battery": 5,
+            "Thermal Management": 5,
+            "Electrical and Electronics": 5,
+            "Powertrain": 5
+        },
+        "status_distribution": {
+            "open": 10,
+            "investigating": 20,
+            "resolved": 10,
+            "closed": 10
+        },
+        "severity_distribution": {
+            "high": 24,
+            "critical": 5,
+            "medium": 18,
+            "low": 3
+        },
+        "root_cause_status_distribution": {
+            "unknown": 10,
+            "hypothesized": 20,
+            "confirmed": 20
+        },
+        "foreign_key_violation_count": 0,
+        "integrity_check": [
+            "ok"
+        ],
+        "validation_passed": true
+    },
+    "execution_ms": 3.984,
+    "executed_at": "2026-12-19T10:05:51.290948+00:00",
+    "dataset_sha256": "643c6c169ebd3c9e73eee4eb7f4d28181fcf7f570ab1d324bab6c1abc1c52809"
+}

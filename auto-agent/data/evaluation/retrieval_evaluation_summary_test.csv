@@ -1,0 +1,7 @@
+﻿method,total_queries,successful_queries,failed_queries,avg_latency_ms,n_latency_ms,avg_result_count,n_result_count,avg_source_precision_at_k,n_source_precision_at_k,avg_source_mrr,n_source_mrr,avg_source_hit_rate,n_source_hit_rate,avg_source_coverage_at_k,n_source_coverage_at_k,avg_exact_clause_at_1,n_exact_clause_at_1,avg_exact_clause_at_k,n_exact_clause_at_k,avg_exact_clause_mrr,n_exact_clause_mrr,avg_no_result_accuracy,n_no_result_accuracy,p95_latency_ms
+R1_semantic,5,5,0,59.286,5,5.0,5,0.3333,3,0.6111,3,1.0,3,1.0,3,0.0,1,0.0,1,0.0,1,0.0,2,65.732
+R2_metadata_semantic,5,5,0,86.42,5,4.0,5,0.7333,3,0.8333,3,1.0,3,1.0,3,0.0,1,0.0,1,0.0,1,0.5,2,133.264
+R3_bm25,5,5,0,282.284,5,5.0,5,0.8,3,1.0,3,1.0,3,1.0,3,1.0,1,1.0,1,1.0,1,0.0,2,365.016
+R4_hybrid_rrf,5,5,0,195.76,5,4.0,5,0.7333,3,0.7778,3,1.0,3,1.0,3,0.0,1,1.0,1,0.3333,1,0.5,2,359.484
+R5_cross_encoder,5,5,0,1275.416,5,4.0,5,0.8667,3,0.8333,3,1.0,3,1.0,3,1.0,1,1.0,1,1.0,1,0.5,2,1903.992
+R6_clause_priority,5,5,0,1336.83,5,4.0,5,0.8667,3,0.8333,3,1.0,3,1.0,3,1.0,1,1.0,1,1.0,1,0.5,2,1989.348

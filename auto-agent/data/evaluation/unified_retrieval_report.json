@@ -1,0 +1,227 @@
+{
+    "evaluation_version": "1.0.0",
+    "evaluated_at": "2026-12-19T10:50:28.446367+00:00",
+    "query_results": [
+        {
+            "query_id": "U001",
+            "description": "Exact local investigation",
+            "status": "success",
+            "local": {
+                "status": "success",
+                "total_matches": 1,
+                "result_count": 1,
+                "latency_ms": 0.976,
+                "error_code": null,
+                "evidence_ids": [
+                    "INV-001"
+                ]
+            },
+            "public": {
+                "status": "not_requested",
+                "total_matches": 0,
+                "result_count": 0,
+                "latency_ms": 0.0,
+                "error_code": null,
+                "evidence_ids": []
+            },
+            "total_matches": 1,
+            "total_results": 1,
+            "total_latency_ms": 1.129,
+            "failed_source_count": 0
+        },
+        {
+            "query_id": "U002",
+            "description": "Local ADAS investigations",
+            "status": "success",
+            "local": {
+                "status": "success",
+                "total_matches": 15,
+                "result_count": 5,
+                "latency_ms": 0.638,
+                "error_code": null,
+                "evidence_ids": [
+                    "INV-002",
+                    "INV-001",
+                    "INV-004",
+                    "INV-006",
+                    "INV-007"
+                ]
+            },
+            "public": {
+                "status": "not_requested",
+                "total_matches": 0,
+                "result_count": 0,
+                "latency_ms": 0.0,
+                "error_code": null,
+                "evidence_ids": []
+            },
+            "total_matches": 15,
+            "total_results": 5,
+            "total_latency_ms": 0.663,
+            "failed_source_count": 0
+        },
+        {
+            "query_id": "U003",
+            "description": "Nonexistent local investigation",
+            "status": "no_results",
+            "local": {
+                "status": "no_results",
+                "total_matches": 0,
+                "result_count": 0,
+                "latency_ms": 0.525,
+                "error_code": null,
+                "evidence_ids": []
+            },
+            "public": {
+                "status": "not_requested",
+                "total_matches": 0,
+                "result_count": 0,
+                "latency_ms": 0.0,
+                "error_code": null,
+                "evidence_ids": []
+            },
+            "total_matches": 0,
+            "total_results": 0,
+            "total_latency_ms": 0.547,
+            "failed_source_count": 0
+        },
+        {
+            "query_id": "U004",
+            "description": "Public AEBS complaints",
+            "status": "partial",
+            "local": {
+                "status": "not_requested",
+                "total_matches": 0,
+                "result_count": 0,
+                "latency_ms": 0.0,
+                "error_code": null,
+                "evidence_ids": []
+            },
+            "public": {
+                "status": "partial",
+                "total_matches": 115,
+                "result_count": 5,
+                "latency_ms": 2007.844,
+                "error_code": null,
+                "evidence_ids": [
+                    "NHTSA-11735014",
+                    "NHTSA-11665601",
+                    "NHTSA-11641287",
+                    "NHTSA-11587053",
+                    "NHTSA-11572692"
+                ]
+            },
+            "total_matches": 115,
+            "total_results": 5,
+            "total_latency_ms": 2008.0,
+            "failed_source_count": 0
+        },
+        {
+            "query_id": "U005",
+            "description": "Combined AEBS retrieval",
+            "status": "partial",
+            "local": {
+                "status": "success",
+                "total_matches": 2,
+                "result_count": 2,
+                "latency_ms": 1.184,
+                "error_code": null,
+                "evidence_ids": [
+                    "INV-002",
+                    "INV-001"
+                ]
+            },
+            "public": {
+                "status": "partial",
+                "total_matches": 115,
+                "result_count": 5,
+                "latency_ms": 1782.568,
+                "error_code": null,
+                "evidence_ids": [
+                    "NHTSA-11735014",
+                    "NHTSA-11665601",
+                    "NHTSA-11641287",
+                    "NHTSA-11587053",
+                    "NHTSA-11572692"
+                ]
+            },
+            "total_matches": 117,
+            "total_results": 7,
+            "total_latency_ms": 1783.861,
+            "failed_source_count": 0
+        },
+        {
+            "query_id": "U006",
+            "description": "Simulated public API failure",
+            "status": "partial",
+            "local": {
+                "status": "success",
+                "total_matches": 2,
+                "result_count": 2,
+                "latency_ms": 1.234,
+                "error_code": null,
+                "evidence_ids": [
+                    "INV-002",
+                    "INV-001"
+                ]
+            },
+            "public": {
+                "status": "error",
+                "total_matches": 0,
+                "result_count": 0,
+                "latency_ms": 0.03,
+                "error_code": "PUBLIC_RETRIEVAL_FAILED",
+                "evidence_ids": []
+            },
+            "total_matches": 2,
+            "total_results": 2,
+            "total_latency_ms": 1.333,
+            "failed_source_count": 1
+        },
+        {
+            "query_id": "U007",
+            "description": "Simulated database failure",
+            "status": "partial",
+            "local": {
+                "status": "error",
+                "total_matches": 0,
+                "result_count": 0,
+                "latency_ms": 0.026,
+                "error_code": "LOCAL_DATABASE_ERROR",
+                "evidence_ids": []
+            },
+            "public": {
+                "status": "partial",
+                "total_matches": 115,
+                "result_count": 5,
+                "latency_ms": 1930.703,
+                "error_code": null,
+                "evidence_ids": [
+                    "NHTSA-11735014",
+                    "NHTSA-11665601",
+                    "NHTSA-11641287",
+                    "NHTSA-11587053",
+                    "NHTSA-11572692"
+                ]
+            },
+            "total_matches": 115,
+            "total_results": 5,
+            "total_latency_ms": 1930.841,
+            "failed_source_count": 1
+        }
+    ],
+    "acceptance_checks": {
+        "U001_exact_case": true,
+        "U002_adas_count": true,
+        "U003_no_results": true,
+        "U004_public_retrieval": true,
+        "U005_combined_retrieval": true,
+        "U006_public_failure_recovery": true,
+        "U007_local_failure_recovery": true,
+        "U008_synthetic_vehicle_rejected": true
+    },
+    "passed_checks": 8,
+    "total_checks": 8,
+    "acceptance_passed": true,
+    "evaluation_scope": "Integration smoke test. Not a retrieval relevance benchmark."
+}

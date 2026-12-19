@@ -1,0 +1,143 @@
+{
+  "test_version": "1.2.1",
+  "generated_at": "2026-12-19T11:59:38.713903+00:00",
+  "configuration": {
+    "test_mode": "single",
+    "single_test_id": "MCP-01",
+    "invocation_method": "native_mcp_client_session"
+  },
+  "session_information": {
+    "session_type": "ClientSession",
+    "session_module": "mcp.client.session",
+    "has_call_tool": true
+  },
+  "summary": {
+    "test_mode": "single",
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "pass_rate_percent": 100.0,
+    "average_latency_ms": 20.41,
+    "category_summary": {
+      "local": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0
+      }
+    },
+    "failure_stage_summary": {},
+    "all_tests_passed": true,
+    "selected_tests": 1,
+    "unexecuted_tests": 0
+  },
+  "test_results": [
+    {
+      "test_id": "MCP-01",
+      "category": "local",
+      "description": "Retrieve existing investigation",
+      "tool_name": "vehicle_issue_lookup",
+      "expected": "local_success",
+      "arguments": {
+        "source": "local",
+        "original_question": "Find local investigation INV-001.",
+        "local_query": {
+          "case_id": "INV-001"
+        }
+      },
+      "passed": true,
+      "checks": {
+        "mcp_transport_success": true,
+        "executor_completed": true,
+        "structured_payload_available": true,
+        "backend_success": true,
+        "local_source_success": true,
+        "expected_case_found": true,
+        "exact_result_count": true,
+        "public_not_requested": true,
+        "governance_passed": true
+      },
+      "failed_checks": [],
+      "governance_issues": [],
+      "execution_status": "completed",
+      "backend_status": "success",
+      "mcp_error": false,
+      "failure_stage": null,
+      "error_type": null,
+      "error_message": null,
+      "result": {
+        "projection_version": "1.0.0",
+        "status": "success",
+        "source_mode": "local",
+        "local": {
+          "source": "local",
+          "status": "success",
+          "total_matches": 1,
+          "result_count": 1,
+          "latency_ms": 0.891,
+          "has_more": false,
+          "results": [
+            {
+              "case_id": "INV-001",
+              "source": "local_database",
+              "source_type": "synthetic",
+              "severity": "high",
+              "status": "open",
+              "root_cause_status": "unknown",
+              "vehicle": {
+                "vehicle_id": 1,
+                "make": "Synthetic Motors",
+                "model": "Prototype A",
+                "model_year": 2025,
+                "vehicle_category": "M1"
+              },
+              "system": {
+                "system_id": 1,
+                "system_name": "ADAS",
+                "component": "AEBS"
+              },
+              "issue_title": "Unexpected emergency braking",
+              "issue_description": "Synthetic investigation: Emergency braking occurs without a visible obstacle in the vehicle path.",
+              "operating_conditions": "Highway driving during heavy rain",
+              "root_cause": null,
+              "corrective_action": null,
+              "standard_references": [
+                {
+                  "standard_id": "AIS-185",
+                  "clause": "",
+                  "relevance_note": "Candidate AEBS reference. Verify vehicle applicability, revision and requirements using the knowledge search tool.",
+                  "verification_status": "candidate"
+                }
+              ],
+              "verification_status": "fictional_simulation"
+            }
+          ]
+        },
+        "public": {
+          "source": "public",
+          "status": "not_requested",
+          "total_matches": 0,
+          "result_count": 0,
+          "latency_ms": 0.0,
+          "has_more": false,
+          "results": []
+        },
+        "total_matches": 1,
+        "total_results": 1,
+        "failed_source_count": 0,
+        "total_latency_ms": 0.93,
+        "regulatory_compliance_verified": false,
+        "limitations": [
+          "Synthetic investigations are fictional.",
+          "Public complaints are unverified reports.",
+          "Public narratives are withheld.",
+          "Public results are candidate matches for the requested filters.",
+          "Similar symptoms do not establish a shared root cause.",
+          "Counts are records, not unique incidents."
+        ],
+        "tool_version": "1.0.0"
+      },
+      "executor_latency_ms": 15.04999998724088,
+      "latency_ms": 20.41
+    }
+  ]
+}

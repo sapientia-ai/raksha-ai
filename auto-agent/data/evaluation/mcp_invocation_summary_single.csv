@@ -1,0 +1,2 @@
+﻿test_id,category,description,tool_name,expected,passed,execution_status,backend_status,mcp_error,latency_ms,executor_latency_ms,failure_stage,error_type,error_message,failed_checks,governance_issues
+MCP-01,local,Retrieve existing investigation,vehicle_issue_lookup,local_success,True,completed,success,False,20.41,15.04999998724088,,,,,

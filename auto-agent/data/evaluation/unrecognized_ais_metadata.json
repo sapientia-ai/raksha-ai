@@ -1,0 +1,56 @@
+{
+    "summary": {
+        "total_chunks": 52937,
+        "unrecognized": 226,
+        "recognized": 52711
+    },
+    "unrecognized_codes": {
+        "List": 66,
+        "GSR 911 (E) dated 23rd October 2026": 17,
+        "Explanatory note for GSR 911 (E) dated 23rd October 2026": 3,
+        "Amd. 7 to MoRTH/CMVR/TAP-115/116 Issue 4": 54,
+        "SS 15.1": 86
+    },
+    "affected_documents": [
+        {
+            "document_id": "d416c9ce2f43fbdf",
+            "ais_code": "SS 15.1",
+            "title": "Lighting, Signalling & Indicating Systems on all Motor Vehicles,",
+            "filename": "SS_15.1_041d9eed6ff37dd9.pdf",
+            "source_url": "https://hmr.araiindia.com/storage/ais-details/5~15~2008~3~54~12~PM83.0 SS 15-1.pdf",
+            "chunk_count": 86
+        },
+        {
+            "document_id": "47ed5282a0ed3ef6",
+            "ais_code": "List",
+            "title": "List of Published AIS",
+            "filename": "List_3d9c130cfd867e4d.pdf",
+            "source_url": "https://hmr.araiindia.com/storage/ais-details/1785489852_0_List_of_AIS_published_31_07_2026.pdf",
+            "chunk_count": 66
+        },
+        {
+            "document_id": "559deb1cdb0b8c97",
+            "ais_code": "Amd. 7 to MoRTH/CMVR/TAP-115/116 Issue 4",
+            "title": "Administrative and Technical procedure for measurement and monitoring [average] Fuel Consumption in l/100 km of M1 category vehicles with GVW not exceeding 3500 kg",
+            "filename": "Amd._7_to_MoRTH_CMVR_TAP-115_116_Issue_4_5a48f374d79139f8.pdf",
+            "source_url": "https://hmr.araiindia.com/storage/ais-details/220201844312PMAmd_7_TAPCAFE.pdf",
+            "chunk_count": 54
+        },
+        {
+            "document_id": "8d4d54644715dbda",
+            "ais_code": "GSR 911 (E) dated 23rd October 2026",
+            "title": "GSR 911 (E) dated 23rd October 2026 regarding modifications in CMV Rule 115, sub-rule (18) for extending applicability of Table 2 on Emission standards for M & N from 3000 kg vehicles to 3500 kg vehicles and in CMV Rule 115 (19), (20), (22) and Rule 115-E addition of clarity for E100",
+            "filename": "GSR_911_(E)_dated_23rd_October_2026_ef7867e31b3af9f1.pdf",
+            "source_url": "https://hmr.araiindia.com/storage/ais-details/1793073883_GSR_911_Rule_115_Ethanol.pdf",
+            "chunk_count": 17
+        },
+        {
+            "document_id": "79994e39d595f6bc",
+            "ais_code": "Explanatory note for GSR 911 (E) dated 23rd October 2026",
+            "title": "Explanatory note for GSR 911 (E) dated 23rd October 2026 regarding modifications in CMV Rule 115",
+            "filename": "Explanatory_note_for_GSR_911_(E)_dated_23rd_October_2026_cda0551dca77a3be.pdf",
+            "source_url": "https://hmr.araiindia.com/storage/ais-details/1793074087_Explanatory_note_E85.pdf",
+            "chunk_count": 3
+        }
+    ]
+}

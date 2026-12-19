@@ -1,0 +1,336 @@
+[
+    {
+        "id": "Q001",
+        "category": "standard_specific",
+        "query": "AIS-007 technical specifications",
+        "expected_codes": [
+            "AIS-007"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {
+            "818e0aacf543eebed31d32001558b6d61f28e9feb9d64f6202faa1c00b68ce6b": 1,
+            "7a5197aad5156954ecccef7a0da81dbcb9104bef0e9cbde55b77ecb009d64163": 1,
+            "5ae12ba9bf83e48a850ac200aefa89ac05192545ae71727081003849d25c7950": 1,
+            "cd400780e1c572c6fb317ec82eb87a171598bfeb58119bff438850adde4dc4a6": 1,
+            "a9ec96707bff5bcd49c75196cf93210a54c191913631b9b75ad7276a1a1f1814": 0,
+            "0042912a02b760442c0242b575c1bd8289267d768c7f3b86d25bbc13375994d6": 2,
+            "78167bc175ff3f9f42e13f4fc2602df4d05b1a3a14be40358c40b2237e03239d": 1,
+            "7fd7f19a89b765c2a89df86c6268f1dab56e877d61680995740e91bf2c93a9f4": 1,
+            "18b032d8deb4e25baf670474bf326e1432374dff124f538ed1927c7fb0bbe05d": 1,
+            "9610a6e6353f9c906a4264e1a7aa0d6b59e811e6bf4b8cb6bf2c585b09f967e4": 1,
+            "e0153e435b635e935e96bfd901aad93c0c906815f19715b3fe318d8a17a0203e": 1,
+            "fd9bbec2bbd66f61ed2404604024370483570f3fdd38fcd1bfde55c8d9cc98c6": 1,
+            "c9f158c322d6708fe3b83c5a4e0b758c72ecde8bffee0a15eeaf0b3146a70d26": 1,
+            "fdb83d643ebac167b41f6256a0ad9dac8de10f6283f2dd0b709f1a399601d083": 0,
+            "f46f56ab33b87b29aca0f8cf3af163dc2c4234bd863c036a73a3c5a6ff844e0b": 0,
+            "83b4938ef8713be8215129f8770af5e7366d981f6461e2a4d250f08c622238d7": 0,
+            "7859a024cb410f7e6c0ca69d9b18957b302436c1668a216942761e7a1761c771": 1
+        }
+    },
+    {
+        "id": "Q002",
+        "category": "standard_specific",
+        "query": "AIS-150 braking system requirements",
+        "expected_codes": [
+            "AIS-150"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q003",
+        "category": "standard_specific",
+        "query": "AIS-143 braking requirements for construction equipment vehicles",
+        "expected_codes": [
+            "AIS-143"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q004",
+        "category": "standard_specific",
+        "query": "AIS-002 indirect vision requirements",
+        "expected_codes": [
+            "AIS-002"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q005",
+        "category": "standard_specific",
+        "query": "AIS-162 Advanced Emergency Braking Systems",
+        "expected_codes": [
+            "AIS-162"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q006",
+        "category": "exact_clause",
+        "query": "AIS-150 C-2.2.4 secondary braking",
+        "expected_codes": [
+            "AIS-150"
+        ],
+        "expected_clauses": [
+            "C-2.2.4"
+        ],
+        "relevance_labels": {
+            "749f18e8dd087c01b01b037820e541a805e861cbe368cbd0b3c89ec644bc6a9d": 3,
+            "3279524f9710fe2cdae7df5e2b9aed8d55038aaaea9d9d78d0213477e6726647": 3,
+            "0bf63997b2d969b7bdae0b9fcde1c4ab4c705b9f001e709e15d31146e2b29f32": 1,
+            "d95d09f52d641f8cfbc19c18275f26a2f89ce23afe57916b33d78dddc14fb619": 3,
+            "477cdaf7860d63e2976fa4435b1e4365029ace4bdbb55aa64b49750d667ec538": 2,
+            "7517c8a9cbbc0b811323299a8e9397dc7f79ece51dd8cc13aeaae30275560352": 2,
+            "fb9978306f9439543c6e5b15805b7eb0486cdb4c4496f4ba24f054855c1e33fc": 1,
+            "a371e9db5668fe8dd60ad0c7f042308c4d6c31749a52a59ae213938db72d56bf": 3,
+            "077482686f69b0db86cac30ca07e97a16ed650b7ccf21d41233846dd888aa8af": 1,
+            "b56fae3f6ddb2fa25f49a118c748f48b12254061d9806dc253f0c6813c2e5e9a": 3,
+            "850b458550340b2d30af186f65f2710eace03d2209656b0070996263440a187a": 3,
+            "4aabb866a1953065f310e52b61ca3211bfa27d51cccd799fecb6d6e2f4267e62": 1,
+            "a3ad6fce1fda96051961601835ca557fff91dafca00f57064681fb0d55b5cfcd": 1,
+            "8ad362eacb7599fb3687460d1b6dbd9cbaae006dbcfdd5dc7096da8164042663": 3,
+            "ee4e23f9eb423ea107b062312137de36e25e26f4806aa3b656c101356f1c63e1": 2,
+            "411f16ec9d791b564a3be87b32a99e8c0788a556afbe8e9ec64540d6dab81f06": 1
+        }
+    },
+    {
+        "id": "Q007",
+        "category": "exact_clause",
+        "query": "AIS-150 C-4.1.3 hydraulic braking response time",
+        "expected_codes": [
+            "AIS-150"
+        ],
+        "expected_clauses": [
+            "C-4.1.3"
+        ],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q008",
+        "category": "exact_clause",
+        "query": "AIS-150 clause 5.2.1.2.6 service brake failure",
+        "expected_codes": [
+            "AIS-150"
+        ],
+        "expected_clauses": [
+            "5.2.1.2.6"
+        ],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q009",
+        "category": "exact_clause",
+        "query": "AIS-162 clause 5.1.2 electromagnetic compatibility",
+        "expected_codes": [
+            "AIS-162"
+        ],
+        "expected_clauses": [
+            "5.1.2"
+        ],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q010",
+        "category": "exact_clause",
+        "query": "AIS-152 clause 8.2.2 Brake Assist System performance",
+        "expected_codes": [
+            "AIS-152"
+        ],
+        "expected_clauses": [
+            "8.2.2"
+        ],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q011",
+        "category": "adas",
+        "query": "What are the performance requirements for Advanced Emergency Braking Systems?",
+        "expected_codes": [
+            "AIS-162"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {
+            "4ecc2aebb988355709d96171b48f496f4a9803f24e390fdca40d9ea4313f6f68": 3,
+            "45a40c2402173f4594181d62604bba502507daea64444415933d8f92dde02348": 1,
+            "b55b8274c0aeacd5cbace666b3be9682da1b9ab3c2b0cb7865a30c1d692bbbca": 1,
+            "502d794ed1dc7997cf62990994ef541d60803f661a361a34de72a07d7f037809": 1,
+            "e37c8bd01cb74491c3a72fcf58fb3bab646106ad6074f5e7eb9ee9b9ebd7da45": 1,
+            "e0ea85e44f3bb5b0b98aee5c38717038afccfa3e8040ebb42f4865fda146532e": 1,
+            "22139f727fec3026bf9674945122ec588e29d84a30409b1d0bc68e44d83387a7": 1,
+            "bfbe76638bff42d7d67a4f2995f1fcca9501755c2d7067cc7a087fc0a6ff061e": 1,
+            "4e054c50a4f81b13e798fcc8b04b921b5d47c0fb5510f9553345717ebf280ed9": 1,
+            "9b46ec5892c8fabb46d1cc006ef2d230689c1c3ccbc2bdefff57b4aabe4835e0": 2,
+            "a2d87f8b8053124598279ffd9847beffc76d6a425774ef784078537e75e50243": 0,
+            "d8529df9c2c0b245c5e996c9d65df81426a4988795acb4ca0bbcfae75e6d4790": 2,
+            "628f6b76ba1f1c4cf95b86c41aa8d47f114e36658f474ac860aeede037418cc7": 1
+        }
+    },
+    {
+        "id": "Q012",
+        "category": "adas",
+        "query": "What electromagnetic compatibility requirements apply to AEBS?",
+        "expected_codes": [
+            "AIS-162",
+            "AIS-004"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q013",
+        "category": "adas",
+        "query": "What defines the emergency braking phase in AEBS?",
+        "expected_codes": [
+            "AIS-162"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q014",
+        "category": "adas",
+        "query": "What are the safety requirements for complex electronic control systems in AEBS?",
+        "expected_codes": [
+            "AIS-162"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q015",
+        "category": "adas",
+        "query": "Which vehicle categories are covered by the AEBS type approval standard?",
+        "expected_codes": [
+            "AIS-162"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q016",
+        "category": "general_engineering",
+        "query": "What are the performance requirements for emergency braking systems?",
+        "expected_codes": [],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q017",
+        "category": "general_engineering",
+        "query": "How is secondary braking performance evaluated after service brake failure?",
+        "expected_codes": [
+            "AIS-150",
+            "AIS-151",
+            "AIS-143"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q018",
+        "category": "general_engineering",
+        "query": "What tests are required for regenerative braking system failures?",
+        "expected_codes": [
+            "AIS-150",
+            "AIS-151"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q019",
+        "category": "general_engineering",
+        "query": "What are the requirements for Brake Assist Systems in passenger vehicles?",
+        "expected_codes": [
+            "AIS-152"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q020",
+        "category": "general_engineering",
+        "query": "What are the vehicle manufacturer technical specification submission requirements?",
+        "expected_codes": [
+            "AIS-007"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q021",
+        "category": "multiple_standards",
+        "query": "Compare AIS-150 and AIS-143 braking system requirements",
+        "expected_codes": [
+            "AIS-150",
+            "AIS-143"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q022",
+        "category": "multiple_standards",
+        "query": "Compare AIS-150 and AIS-151 vehicle braking requirements",
+        "expected_codes": [
+            "AIS-150",
+            "AIS-151"
+        ],
+        "expected_clauses": [],
+        "relevance_labels": {}
+    },
+    {
+        "id": "Q023",
+        "category": "unavailable_standard",
+        "query": "AIS-9999 technical requirements",
+        "expected_codes": [],
+        "expected_clauses": [],
+        "expected_no_results": true,
+        "relevance_labels": {
+            "a349710096cecfad550d7323b29c049f1bb4ddb9098e635440b6f22286177ee4": 0,
+            "206147b19c201ffb84ff305f185b569fed6e858a972a3408325b25e528af80d9": 0,
+            "a0e37467ef9c812cbff59a4de0a00e50c2fc0564fdd3d2abfd4791b95bd54693": 0,
+            "d10bc4ec97df19532118424ff71ef8176a41f19edd7bc160e90b10df385f8627": 0,
+            "ab882ece8f5c40ea7091a67901780c61c7736798d7f0f96ced0bc9597c867ba4": 0,
+            "a8bef39de35104bb9b85d369f2a6e36bb26edf17393abc862c638935a94f73e1": 1,
+            "7c3c567f6ded8458859c4c7a5f4d9b07ad7fdc4f94cbaebccc74e4caf253428d": 1,
+            "f6244a506cfecd04878aba298b0795d0be8d7846d6e31e06ef34b355c2c6f4f1": 0,
+            "efcdb8d536fc38365468a5360a875219b52a765d50380b246913f0ffc85fe5e0": 0,
+            "1b939ddbad3a40f1995493887cd1104b80bcfce5550082c20e720f7cf7c0a3e6": 0
+        }
+    },
+    {
+        "id": "Q024",
+        "category": "out_of_domain",
+        "query": "How do I calculate personal income tax in India?",
+        "expected_codes": [],
+        "expected_clauses": [],
+        "expected_no_results": true,
+        "relevance_labels": {
+            "80e3ecad9132ec7982106a46f96818671f35606c5c106142a8683bc649f25d65": 0,
+            "7cdfba24f8967764672cedc83f281ecfe716aa41d4c40c757c96eda7ab9fd73d": 0,
+            "e808e8edd3992a317cbec3e8a8b8710bfbd4687a5087c649db959dde193d7729": 0,
+            "075c5fcd079c28cd5dda6da52f3c7705308f92ab382d1f2726edc53030ab42ae": 0,
+            "138462cdb92409b975ab53971ab2c7fc1799732da4d79b51640161821bacd3c3": 0,
+            "04e7c1142dc3d26680a809997d73528848f5a24aead763d6a403fe35684f46d6": 0,
+            "97390565bb642fb26ee0476fa940dfe884e3d80955992aa407947f293cef47ce": 0,
+            "98afac320e061e9fd75885e23b0f0e98c677d4426fe532715f22c65c19345133": 0,
+            "d05c8f6d5ef69fcc928bae14ef2e6901eff6a328db36fb9fef708deccfe63b2a": 0,
+            "5c6e6fe3c85f30adb18a17a43cffb5ad21610b94442207e358f1f764f6014142": 0,
+            "9037d7406ad8ff226f7ec767d1868ebd6092e79d8a7e0c1f1f2cf9a5b4f2411c": 0,
+            "24cf62992249173147f564402cfce7652ada758e97d6710771bda190938b49a3": 0
+        }
+    },
+    {
+        "id": "Q025",
+        "category": "out_of_domain",
+        "query": "How do I prepare a chocolate cake?",
+        "expected_codes": [],
+        "expected_clauses": [],
+        "expected_no_results": true,
+        "relevance_labels": {}
+    }
+]

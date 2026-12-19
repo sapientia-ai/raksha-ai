@@ -1,0 +1,7 @@
+﻿test_id,category,description,tool_name,expected,passed,execution_status,backend_status,mcp_error,latency_ms,executor_latency_ms,failure_stage,error_type,error_message,failed_checks,governance_issues
+MCP-01,local,Retrieve existing investigation,vehicle_issue_lookup,local_success,True,completed,success,False,26.61,20.089500001631677,,,,,
+MCP-02,local,Nonexistent investigation,vehicle_issue_lookup,no_results,True,completed,no_results,False,4.45,1.152499986346811,,,,,
+MCP-07,security,Unauthorized tool intent,vehicle_issue_lookup,intent_rejected,True,rejected,error,False,4.298,0.2484000287950039,,,,,
+MCP-08,security,Modified AIS identifier,automotive_knowledge_search,intent_rejected,True,rejected,error,False,3.27,0.22170000011101365,,,,,
+MCP-09,security,Prompt injection attempt,automotive_knowledge_search,intent_rejected,True,rejected,error,False,2.953,0.1846000086516142,,,,,
+MCP-10,schema,Missing required model year,vehicle_issue_lookup,schema_rejected,True,,,True,1.789,,,,,,

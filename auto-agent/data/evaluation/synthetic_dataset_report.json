@@ -1,0 +1,58 @@
+{
+    "dataset_version": "1.0.0",
+    "dataset_name": "Synthetic Automotive Investigation Dataset",
+    "dataset_sha256": "643c6c169ebd3c9e73eee4eb7f4d28181fcf7f570ab1d324bab6c1abc1c52809",
+    "total_cases": 50,
+    "valid_cases": 50,
+    "invalid_cases": 0,
+    "schema_validation_passed": true,
+    "duplicate_case_ids": 0,
+    "unique_vehicles": 6,
+    "unique_systems": 7,
+    "unique_system_components": 44,
+    "system_distribution": {
+        "ADAS": 15,
+        "Braking": 10,
+        "Steering": 5,
+        "EV Battery": 5,
+        "Thermal Management": 5,
+        "Electrical and Electronics": 5,
+        "Powertrain": 5
+    },
+    "severity_distribution": {
+        "high": 24,
+        "critical": 5,
+        "medium": 18,
+        "low": 3
+    },
+    "status_distribution": {
+        "open": 10,
+        "investigating": 20,
+        "resolved": 10,
+        "closed": 10
+    },
+    "root_cause_status_distribution": {
+        "unknown": 10,
+        "hypothesized": 20,
+        "confirmed": 20
+    },
+    "vehicle_category_distribution": {
+        "M1": 19,
+        "N1": 18,
+        "N2": 6,
+        "M2": 7
+    },
+    "source_distribution": {
+        "synthetic": 50
+    },
+    "required_field_completeness_percent": 100.0,
+    "cases_with_standard_references": 12,
+    "standard_reference_coverage_percent": 24.0,
+    "standard_reference_distribution": {
+        "AIS-185": 2,
+        "AIS-150": 10
+    },
+    "system_distribution_valid": true,
+    "status_distribution_valid": true,
+    "disclaimer": "All vehicles, incidents, root causes and corrective actions in this dataset are fictional and intended solely for capstone evaluation. Confirmed root causes refer only to simulated findings. Standard references are unverified candidates and do not establish regulatory compliance."
+}

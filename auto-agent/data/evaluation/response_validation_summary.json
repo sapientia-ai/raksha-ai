@@ -1,0 +1,35 @@
+{
+    "validator_version": "1.1.0",
+    "prompt_version": "1.1.0",
+    "total_records": 7,
+    "llm_generated_records": 4,
+    "validation_status_counts": {
+        "failed": 2,
+        "review_required": 1,
+        "not_applicable": 3,
+        "passed": 1
+    },
+    "llm_validation_status_counts": {
+        "failed": 2,
+        "review_required": 1,
+        "passed": 1
+    },
+    "issue_counts_by_rule": {
+        "V002": 1,
+        "V008": 8,
+        "V006": 2,
+        "V009": 1,
+        "V010": 2,
+        "V014": 1,
+        "V012": 1,
+        "V011": 2
+    },
+    "issue_counts_by_severity": {
+        "warning": 10,
+        "error": 6,
+        "review": 2
+    },
+    "mean_validation_ms": 0.6544285611848214,
+    "automatic_release_count": 4,
+    "semantic_verification": "not_performed"
+}

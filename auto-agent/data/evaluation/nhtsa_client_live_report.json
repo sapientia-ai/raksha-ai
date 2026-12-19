@@ -1,0 +1,24 @@
+{
+    "client_version": "1.0.0",
+    "vehicle": {
+        "make": "Nissan",
+        "model": "Rogue",
+        "modelYear": 2019
+    },
+    "api_record_count": 342,
+    "valid_record_count": 342,
+    "invalid_record_count": 0,
+    "duplicate_record_count": 0,
+    "request_url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=Nissan&model=Rogue&modelYear=2019",
+    "retrieved_at": "2026-12-19T10:46:14.404935+00:00",
+    "response_size_bytes": 334290,
+    "response_sha256": "98a2b920a7a0a93b8e6724ce7c3ddaca0853de697ee431a7e3eb1096277e2d49",
+    "http_status": 200,
+    "attempt_count": 1,
+    "api_latency_ms": 1553.195,
+    "total_latency_ms": 1555.403,
+    "warnings": [],
+    "record_accounting_valid": true,
+    "vin_field_excluded": true,
+    "acceptance_passed": true
+}

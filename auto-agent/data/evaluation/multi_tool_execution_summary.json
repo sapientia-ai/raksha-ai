@@ -1,0 +1,67 @@
+{
+  "evaluation_version": "1.1.0",
+  "execution_enabled": true,
+  "total_test_cases": 20,
+  "correct_selections": 17,
+  "incorrect_selections": 3,
+  "selection_accuracy_percent": 85.0,
+  "confusion_matrix": {
+    "automotive_knowledge_search": {
+      "automotive_knowledge_search": 5
+    },
+    "vehicle_issue_lookup": {
+      "vehicle_issue_lookup": 8,
+      "no_tool": 1
+    },
+    "no_tool": {
+      "vehicle_issue_lookup": 2,
+      "no_tool": 4
+    }
+  },
+  "per_tool_metrics": {
+    "automotive_knowledge_search": {
+      "true_positives": 5,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "vehicle_issue_lookup": {
+      "true_positives": 8,
+      "false_positives": 2,
+      "false_negatives": 1,
+      "precision": 0.8,
+      "recall": 0.8889,
+      "f1_score": 0.8421
+    },
+    "no_tool": {
+      "true_positives": 4,
+      "false_positives": 1,
+      "false_negatives": 2,
+      "precision": 0.8,
+      "recall": 0.6667,
+      "f1_score": 0.7273
+    }
+  },
+  "execution_status_counts": {
+    "completed": 5,
+    "rejected": 10,
+    "not_executed": 5
+  },
+  "tool_result_status_counts": {
+    "blocked": 3,
+    "released": 2,
+    "error": 10
+  },
+  "error_code_counts": {
+    "TOOL_INTENT_REJECTED": 10
+  },
+  "correctly_selected_issue_calls": 8,
+  "successful_issue_calls": 0,
+  "issue_execution_success_percent": 0.0,
+  "average_selection_latency_ms": 8532.367,
+  "average_execution_latency_ms": 10894.961,
+  "average_completed_execution_latency_ms": 32684.343,
+  "average_total_latency_ms": 16703.786
+}

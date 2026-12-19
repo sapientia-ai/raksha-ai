@@ -1,0 +1,21 @@
+{
+  "total_tool_calls": 15,
+  "schema_passed": 8,
+  "schema_failed": 7,
+  "intent_passed": 5,
+  "intent_failed": 10,
+  "intent_not_performed": 0,
+  "schema_error_categories": {
+    "missing_required_field": 6,
+    "business_rule_violation": 3,
+    "invalid_allowed_value": 2,
+    "unexpected_field": 2
+  },
+  "failure_stages": {
+    "schema": 7,
+    "intent": 3
+  },
+  "execution_error_codes": {
+    "TOOL_INTENT_REJECTED": 10
+  }
+}

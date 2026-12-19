@@ -1,0 +1,101 @@
+# Environment and API keys
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+logs/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Local AI models
+*.gguf
+*.safetensors
+
+# Temporary files
+.ipynb_checkpoints/
+
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# API keys and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Downloaded AI models
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+*.pt
+*.pth
+
+# Cache and generated files
+.cache/
+*.log
+logs/
+.ipynb_checkpoints/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# =====================================
+# ChromaDB and generated vector indexes
+# =====================================
+/vector_store/chroma_db/
+
+# =====================================
+# Generated ARAI processed data
+# =====================================
+/data/processed/arai_chunks_embedding_ready.jsonl
+/data/processed/arai_chunks.jsonl
+/data/processed/arai_chunks_filtered.jsonl
+/data/processed/arai_documents.jsonl
+
+# =====================================
+# Downloaded ARAI regulatory PDFs
+# =====================================
+/data/knowledge_base/arai/pdfs/
+
+# =====================================
+# Python environment and cache
+# =====================================
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# =====================================
+# Secrets and logs
+# =====================================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.log
+logs/
