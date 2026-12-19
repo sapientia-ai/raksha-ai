@@ -37,7 +37,7 @@ def facts(target: str, rows: list[dict]) -> dict:
     bands = Counter(r["band"] for r in rows)
     counts = {b.lower(): bands[b] for b in ("Critical", "High", "Medium", "Low")}
     text = (f"{len(rows)} finding(s) for {target}: " + ", ".join(f"{n} {b.title()}" for b, n in counts.items() if n)
-            + ". Highest: " + "; ".join(f"{r['title']} (risk {r['risk']})" for r in rows[:3]) + ".")
+            + ". Highest: " + "; ".join(f"{r['title']} (risk {r['risk']})" for r in rows[:3]) + ".") if rows else f"0 finding(s) for {target}."
     return {"total": len(rows), "counts": counts, "text": text}
 
 
@@ -88,11 +88,12 @@ def build(conn, target: str, settings: dict | None = None) -> dict:
         for m in f.mappings:
             mappings.setdefault(m.framework, []).append({"control": m.control_id, "finding": f.id, "rationale": m.rationale})
     ids = {f.id for f in findings}
+    active = [r for r in rows if r["status"] != "rejected"]
     probes = [{k: (mask(v) if isinstance(v, str) else v) for k, v in r.items() if k in ("id", "category", "verdict", "signals", "response")}
               for r in db.list_attack_results(conn, target)][-8:]
     return {"generated": datetime.now().strftime("%Y-%m-%d %H:%M"), "target": target, "disclaimer": DISCLAIMER,
             "profile": {"description": t.description, "endpoint": t.endpoint, "code": t.code_path, "requirements": t.requirements_path},
-            "checks": t.checks(), "summary": summary(target, rows, settings), "findings": rows, "mappings": mappings,
+            "checks": t.checks(), "summary": summary(target, active, settings), "rejected": len(rows) - len(active), "findings": rows, "mappings": mappings,
             "remediation": [r for r in db.list_remediations(conn) if r["finding_id"] in ids], "probes": probes, "limitations": LIMITATIONS}
 
 

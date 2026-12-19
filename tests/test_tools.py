@@ -427,3 +427,16 @@ def test_rescan_and_mapping_do_not_retest_manual_findings():
     tools.map_to_frameworks("vulnus")
     f = db.get_finding(conn, fid)
     assert f.status == Status.remediated and len(f.reviews) == 1
+
+
+def test_rejected_findings_are_counted_separately():
+    import dashboard
+    conn = db.connect()
+    secret_finding(conn)
+    for left, f in zip((1, 0), db.list_findings(conn, "vulnus")):
+        db.review(conn, f.id, Review(status=Status.rejected, note="false alarm"))
+        d, r = dashboard.data(conn, "vulnus"), report.build(conn, "vulnus")
+        assert len(d["rows"]) == left and d["rejected"] == r["rejected"] == 2 - left
+        assert len(r["findings"]) == 2 and r["summary"]["text"].startswith(f"{left} finding(s)")
+    assert d["controls"].empty
+    assert "Rejected (false alarms): 2" in Path(report.write(conn, "vulnus")["html"]).read_text(encoding="utf-8")

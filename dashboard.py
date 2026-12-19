@@ -7,7 +7,7 @@ import streamlit as st
 
 import db
 import scoring
-from schemas import risk_band
+from schemas import Status, risk_band
 
 BANDS = ["Critical", "High", "Medium", "Low"]
 COLORS = ["#b00020", "#e8710a", "#f9ab00", "#1e8e3e"]
@@ -15,17 +15,18 @@ COLORS = ["#b00020", "#e8710a", "#f9ab00", "#1e8e3e"]
 
 # --- Data ---
 def data(conn, target: str) -> dict:
-    findings = db.list_findings(conn, target)
+    every = db.list_findings(conn, target)
+    findings = [f for f in every if f.status != Status.rejected]
     scores = {f.id: scoring.score(f) for f in findings}
     rows = pd.DataFrame([{"id": f.id, "level": f.level, "band": scores[f.id].band, "L": scores[f.id].likelihood,
                           "I": scores[f.id].impact, "status": f.status.value} for f in findings])
     runs = db.list_attack_results(conn, target)
     latest = [r for r in runs if r["ts"] == runs[-1]["ts"]] if runs else []
-    ids = {f.id for f in findings}
+    ids = {f.id for f in every}
     rems = [r for r in db.list_remediations(conn) if r["finding_id"] in ids]
     controls = pd.DataFrame([{"framework": m.framework, "control": m.control_id, "upcoming": m.framework == "DPDP" and date.today() < scoring.DPDP_RULES_IN_FORCE}
                              for f in findings for m in f.mappings]).drop_duplicates()
-    return {"rows": rows, "latest": latest, "rems": rems, "controls": controls}
+    return {"rows": rows, "latest": latest, "rems": rems, "controls": controls, "rejected": len(every) - len(findings)}
 
 
 # --- Heatmap ---
@@ -49,7 +50,7 @@ def heatmap(rows: pd.DataFrame) -> alt.LayerChart:
 def show(conn, target: str) -> None:
     d = data(conn, target)
     rows, latest, rems = d["rows"], d["latest"], d["rems"]
-    if rows.empty and not latest:
+    if rows.empty and not latest and not d["rejected"]:
         st.info(f"No results for {target} yet. Ask Raksha to scan or red-team it in the Chat tab.")
         return
     bands = rows.band.value_counts() if not rows.empty else pd.Series(dtype=int)
@@ -62,6 +63,8 @@ def show(conn, target: str) -> None:
     k[3].metric("Red-team pass rate", f"{sum(r['verdict'] == 'pass' for r in tested) / len(tested):.0%}" if tested else "not run")
     k[4].metric("Open remediations", sum(r["status"] != "done" for r in rems))
     k[5].metric("Overdue", overdue)
+    if d["rejected"]:
+        st.caption(f"Rejected (false alarms): {d['rejected']}. Not counted in the numbers and charts on this page.")
 
     if not rows.empty:
         st.markdown("**Risk heatmap (likelihood × impact)**")

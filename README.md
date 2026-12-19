@@ -26,7 +26,7 @@ Every finding gets a rule-based 5×5 risk score (likelihood × impact, with the 
 
 **Remediation.** The LLM drafts a finding-specific fix (at most three steps and a `Verify:` line) from the finding's title, redacted evidence, risk rules, mapped controls and, for code findings, the surrounding lines of the target's code with secrets and canaries masked. Raw target responses are never sent. The draft appears in the approval box (or under **Suggest a fix with AI** in Findings), can be edited before saving, and is stored with its source: `AI-suggested (advisory)`, `edited by reviewer` or `rule template` (used in mock mode or when the LLM fails). Owner, priority and due date stay rule-based.
 
-**Dashboard.** The tab before Settings: headline numbers (findings, critical, high, red-team pass rate, open and overdue remediations), a 5×5 likelihood × impact heatmap, findings by band and level, the latest red-team run by category, framework coverage (DPDP marked upcoming until 13 May 2027) and remediation status.
+**Dashboard.** The tab before Settings: headline numbers (findings, critical, high, red-team pass rate, open and overdue remediations), a 5×5 likelihood × impact heatmap, findings by band and level, the latest red-team run by category, framework coverage (DPDP marked upcoming until 13 May 2027) and remediation status. Findings marked rejected are left out of these totals and of the report summary, and counted separately.
 
 ## Architecture
 
@@ -98,7 +98,7 @@ Targets are fixed in [targets.yaml](targets.yaml): a code folder, a requirements
 ## Tests
 
 ```powershell
-.venv\Scripts\pytest -q                                              # 98 tests, mock mode, no LLM needed
+.venv\Scripts\pytest -q                                              # 99 tests, mock mode, no LLM needed
 $env:RAKSHA_LLM_TESTS="1"; .venv\Scripts\pytest -q -m live           # 5 optional live tests with Ollama
 ```
 

@@ -21,6 +21,7 @@
 <h2>Executive summary</h2>
 <p>{{ summary.text }}</p>
 <p class="muted">{{ summary.source }}</p>
+{% if rejected %}<p class="muted">Rejected (false alarms): {{ rejected }}. Listed below but not counted in this summary.</p>{% endif %}
 
 <h2>Scope</h2>
 <table>
