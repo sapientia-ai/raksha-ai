@@ -81,8 +81,8 @@ with st.sidebar:
         st.session_state.messages, st.session_state.pending = [], None
         st.rerun()
 
-dash_tab, chat_tab, findings_tab, map_tab, redteam_tab, rem_tab, settings_tab = st.tabs(
-    ["Dashboard", "Chat", "Findings", "Mappings", "Red team results", "Remediation", "Settings"])
+chat_tab, findings_tab, map_tab, redteam_tab, rem_tab, dash_tab, settings_tab = st.tabs(
+    ["Chat", "Findings", "Mappings", "Red team results", "Remediation", "Dashboard", "Settings"])
 
 # --- Dashboard ---
 with dash_tab:

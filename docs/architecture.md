@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart TB
-    UI["Streamlit app (app.py, 127.0.0.1)<br/>Dashboard, Chat, Findings + report, Mappings, Red team results, Remediation, Settings"]
+    UI["Streamlit app (app.py, 127.0.0.1)<br/>Chat, Findings + report, Mappings, Red team results, Remediation, Dashboard, Settings"]
     subgraph Agent["Raksha agent: LangGraph (agent.py)"]
         A["agent node<br/>LLM tool calling or rule router"] -->|tool call| G{"sensitive tool?"}
         G -->|remediation without a fix| D["draft node<br/>LLM suggests the fix"] --> AP

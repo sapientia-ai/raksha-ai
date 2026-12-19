@@ -25,7 +25,7 @@ Every finding gets a rule-based 5×5 risk score (likelihood × impact, with the 
 
 **Remediation.** The LLM drafts a finding-specific fix (at most three steps and a `Verify:` line) from the finding's title, redacted evidence, risk rules, mapped controls and, for code findings, the surrounding lines of the target's code with secrets and canaries masked. Raw target responses are never sent. The draft appears in the approval box (or under **Suggest a fix with AI** in Findings), can be edited before saving, and is stored with its source: `AI-suggested (advisory)`, `edited by reviewer` or `rule template` (used in mock mode or when the LLM fails). Owner, priority and due date stay rule-based.
 
-**Dashboard.** The first tab: headline numbers (findings, critical, high, red-team pass rate, open and overdue remediations), a 5×5 likelihood × impact heatmap, findings by band and level, the latest red-team run by category, framework coverage (DPDP marked upcoming until 13 May 2027) and remediation status.
+**Dashboard.** The tab before Settings: headline numbers (findings, critical, high, red-team pass rate, open and overdue remediations), a 5×5 likelihood × impact heatmap, findings by band and level, the latest red-team run by category, framework coverage (DPDP marked upcoming until 13 May 2027) and remediation status.
 
 ## Architecture
 
@@ -44,7 +44,7 @@ Python 3.11+ · LangGraph · LangChain · LangSmith · MCP (FastMCP, `langchain-
 
 ```
 raksha-ai/
-├── app.py            # Streamlit: Dashboard, Chat, Findings (+ report), Mappings, Red team results, Remediation, Settings
+├── app.py            # Streamlit: Chat, Findings (+ report), Mappings, Red team results, Remediation, Dashboard, Settings
 ├── dashboard.py      # Dashboard tab: metrics and charts
 ├── remediation.py    # AI-drafted fix with rule-template fallback
 ├── agent.py          # Raksha agent: LangGraph graph, approval interrupt, rule router, LLM fallback
