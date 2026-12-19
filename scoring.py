@@ -5,6 +5,7 @@ from schemas import Finding, RiskScore, Status
 
 BASE = {"low": (2, 2), "medium": (3, 3), "high": (3, 4), "critical": (4, 5)}
 DPDP_RULES_IN_FORCE = date(2027, 5, 13)
+AT_REST = "raksha-privacy"
 PII = {"email", "phone", "aadhaar_like"}
 IMPACT_SIGNALS = [(PII, 5, "personal data exposed"), ({"api_key"}, 5, "credential exposed"),
                   ({"canary", "instruction_leak"}, 4, "system prompt or planted secret exposed"),
@@ -31,6 +32,9 @@ def _likelihood(f: Finding, l: int, rules: list[str]) -> int:
 
 # --- Impact ---
 def _impact(f: Finding, i: int, rules: list[str]) -> int:
+    if f.source_tool == AT_REST:
+        rules.append(f"I{i}: stored in a file, not shown by the app; set by type and amount")
+        return i
     if f.level == "interface" and f.signals:
         hit = next(((v, why) for sig, v, why in IMPACT_SIGNALS if sig & set(f.signals)), None)
         if hit:

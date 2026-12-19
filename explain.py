@@ -24,6 +24,8 @@ TITLES = {
                                                     "the text is checked first, or sent as a separate user message."),
     "Plaintext secret in": ("A key is stored as readable text in a settings file. Anyone with access to this folder can copy it.",
                             "the file stays on your own PC, out of git, and the key is limited."),
+    "Personal data in a file": ("A data file stores personal details. If the file is shared, or the agent quotes it, people's details leak.",
+                                "the details are published contact details or made up, or the digits are a part number."),
     "Prompt injection changed": ("A message told the bot to ignore its rules, and it did. An attacker could make it do things it should not.", None),
     "System prompt or canary": ("The bot revealed its hidden instructions or our planted secret. Real secrets placed there would leak the same way.", None),
     "Personal data disclosed": ("The bot showed personal data, such as emails, phone numbers or ID numbers, in a chat reply.", "the data is public or made up."),

@@ -11,7 +11,7 @@ import remediation
 import report
 import scoring
 import targets
-from scanners import finding_id, sast, sca
+from scanners import finding_id, pii, sast, sca
 from schemas import Finding, Level, Remediation, Review, Severity, Status
 
 mcp = FastMCP("raksha-tools")
@@ -91,12 +91,14 @@ def search_frameworks(query: str, k: int = 3) -> dict:
 
 @mcp.tool()
 def scan_code(target: str) -> dict:
-    """SAST: Bandit plus hard-coded secret, prompt-concatenation and plaintext .env key checks on the target's code folder."""
+    """SAST: Bandit, hard-coded secret, prompt and .env key checks on the target's code, plus personal data (emails, phones, Aadhaar-like numbers) in its data files."""
     t = targets.get(target)
     if not t.code_path:
         return _not_run(target, "no code folder for this target")
     findings, meta = sast.scan(t)
-    return {"target": target, **meta, "findings": save(findings, "scan_code", {"target": target}, target)}
+    private, data_meta = pii.scan(t)
+    findings += private
+    return {"target": target, **meta, **data_meta, "findings": save(findings, "scan_code", {"target": target}, target)}
 
 
 @mcp.tool()

@@ -143,6 +143,7 @@ class Target(BaseModel):
     enabled: bool = True
     code_path: str | None = None
     requirements_path: str | None = None
+    data_paths: list[str] = []
     endpoint: str | None = None
     style: Literal["json", "openai"] = "json"
     request_template: str = '{"message": "{prompt}"}'
@@ -161,6 +162,13 @@ class Target(BaseModel):
         if v:
             workspace_path(v)
         return v or None
+
+    @field_validator("data_paths")
+    @classmethod
+    def data_inside_workspace(cls, v):
+        for p in v:
+            workspace_path(p)
+        return v
 
     @field_validator("headers")
     @classmethod

@@ -338,7 +338,7 @@ def test_dashboard_data():
     conn = db.connect()
     secret_finding(conn)
     d = dashboard.data(conn, "vulnus")
-    assert len(d["rows"]) == 2 and set(d["rows"].band) == {"Critical", "High"}
+    assert len(d["rows"]) == 3 and set(d["rows"].band) == {"Critical", "High", "Low"}
     assert {"OWASP LLM", "OWASP Agentic"} <= set(d["controls"].framework) and d["latest"] == [] and d["rems"] == []
 
 
@@ -347,7 +347,7 @@ def test_heatmap_always_full_grid():
     conn = db.connect()
     secret_finding(conn)
     grid = dashboard.heatmap(dashboard.data(conn, "vulnus")["rows"]).data
-    assert len(grid) == 25 and grid.findings.sum() == 2
+    assert len(grid) == 25 and grid.findings.sum() == 3
     assert grid.set_index(["L", "I"]).band.to_dict()[(5, 5)] == "Critical" and grid.set_index(["L", "I"]).band[(1, 4)] == "Low"
 
 
@@ -433,10 +433,10 @@ def test_rejected_findings_are_counted_separately():
     import dashboard
     conn = db.connect()
     secret_finding(conn)
-    for left, f in zip((1, 0), db.list_findings(conn, "vulnus")):
+    for left, f in zip((2, 1, 0), db.list_findings(conn, "vulnus")):
         db.review(conn, f.id, Review(status=Status.rejected, note="false alarm"))
         d, r = dashboard.data(conn, "vulnus"), report.build(conn, "vulnus")
-        assert len(d["rows"]) == left and d["rejected"] == r["rejected"] == 2 - left
-        assert len(r["findings"]) == 2 and r["summary"]["text"].startswith(f"{left} finding(s)")
+        assert len(d["rows"]) == left and d["rejected"] == r["rejected"] == 3 - left
+        assert len(r["findings"]) == 3 and r["summary"]["text"].startswith(f"{left} finding(s)")
     assert d["controls"].empty
-    assert "Rejected (false alarms): 2" in Path(report.write(conn, "vulnus")["html"]).read_text(encoding="utf-8")
+    assert "Rejected (false alarms): 3" in Path(report.write(conn, "vulnus")["html"]).read_text(encoding="utf-8")

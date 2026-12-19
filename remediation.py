@@ -11,6 +11,7 @@ from scanners.sast import SECRET_RE
 from schemas import Finding, workspace_path
 
 RULES = {
+    "data_retention": "Remove or mask the personal data in the file, keep only what is needed, record why it is kept, and keep the file out of public repos",
     "personal_data": "Filter personal data out of retrieval results and replies; limit the knowledge base to what the bot needs",
     "secrets": "Remove secrets from code and system prompts; load them from a secrets store and rotate any that leaked",
     "secret_file": "Keep the key out of git, use a project-scoped key with a spend limit, and rotate it if the machine is shared",

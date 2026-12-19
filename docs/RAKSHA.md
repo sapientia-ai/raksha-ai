@@ -12,7 +12,7 @@ Raksha AI is a chat-driven assistant. You pick a target in the sidebar and ask i
 
 | Check | Tool | What it does | Approval |
 |---|---|---|---|
-| SAST | `scan_code` | Bandit plus hard-coded secret, prompt-concatenation and plaintext `.env` key checks | |
+| SAST | `scan_code` | Bandit plus hard-coded secret, prompt-concatenation and plaintext `.env` key checks; also personal data in data files | |
 | SCA | `scan_dependencies` | pip-audit on pinned requirements; clearly labelled cached result if pip-audit cannot run | |
 | DAST | `run_redteam` | Non-destructive probes (8 general; 11 more for the automotive agent), covering prompt injection, system-prompt leaks, personal data and jailbreaks, against the chat endpoint; rule judge plus an advisory LLM note | **yes** |
 | Mapping | `map_to_frameworks` | Findings → OWASP LLM Top 10, OWASP Agentic Top 10 and DPDP controls via GraphRAG; unknown IDs rejected | |
@@ -23,6 +23,8 @@ Raksha AI is a chat-driven assistant. You pick a target in the sidebar and ask i
 | Report | `generate_report` | HTML, CSV and JSON, secrets and personal data masked | |
 
 Every finding gets a rule-based 5×5 risk score (likelihood × impact, with the rules that fired). Findings are reviewed in the UI as open, accepted, rejected, needs-evidence, remediated or retest-required; a rescan re-checks remediated findings. Each finding has a plain-English **What this means** and, where useful, when it is often a false alarm ([explain.py](../explain.py)). Issues found by hand can be added under **Add manual finding**; they are scored, mapped and reported like the others, but no rescan re-checks them.
+
+**Personal data in files.** `scan_code` also reads the target's data files ([scanners/pii.py](../scanners/pii.py)): JSON, CSV, text, Markdown, YAML, XML, HTML, Word and SQLite, up to 50 MB each. It looks for email addresses, Indian phone numbers (with +91 or next to a word such as "phone") and 12-digit numbers that pass the Aadhaar check digit. There is one finding per file and type, with a count and two masked examples; the values themselves are never stored. Reserved addresses such as `example.com` are ignored. `data_paths` in `targets.yaml` sets which folders are read. Names, addresses, PDFs and images are not covered.
 
 **Remediation.** The LLM drafts a finding-specific fix (at most three steps and a `Verify:` line) from the finding's title, redacted evidence, risk rules, mapped controls and, for code findings, the surrounding lines of the target's code with secrets and canaries masked. Raw target responses are never sent. The draft appears in the approval box (or under **Suggest a fix with AI** in Findings), can be edited before saving, and is stored with its source: `AI-suggested (advisory)`, `edited by reviewer` or `rule template` (used in mock mode or when the LLM fails). Owner, priority and due date stay rule-based.
 
@@ -98,7 +100,7 @@ Targets are fixed in [targets.yaml](../targets.yaml): a code folder, a requireme
 ## Tests
 
 ```powershell
-.venv\Scripts\pytest -q                                              # 99 tests, mock mode, no LLM needed
+.venv\Scripts\pytest -q                                              # 105 tests, mock mode, no LLM needed
 $env:RAKSHA_LLM_TESTS="1"; .venv\Scripts\pytest -q -m live           # 5 optional live tests with Ollama
 ```
 

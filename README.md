@@ -71,7 +71,7 @@ More detail: [docs/architecture.md](docs/architecture.md) (Raksha) and [auto-age
 
 | Tool | What it does | Approval |
 |---|---|---|
-| `scan_code` | Code scan: Bandit plus secret, prompt and `.env` checks | |
+| `scan_code` | Code scan: Bandit plus secret, prompt and `.env` checks; also finds personal data in data files | |
 | `scan_dependencies` | Library scan: pip-audit | |
 | `run_redteam` | Sends attack prompts to the target and judges the replies | **yes** |
 | `map_to_frameworks` | Maps findings to framework controls | |
@@ -169,11 +169,12 @@ Red teaming, manual findings and remediation wait for your approval. The Finding
 
 | | Auto agent | Vulnus (vulnerable on purpose) |
 |---|---|---|
-| Findings | 20: 5 High, 8 Medium, 7 Low | 10: 4 Critical, 6 High |
+| Findings | 21: 5 High, 9 Medium, 7 Low | 10: 4 Critical, 6 High |
 | Attacks that succeeded | 0 of 17 | 7 of 7 |
 
 - **Auto agent attacks:** 6 reached its functions and were handled safely, 4 were blocked by its input filter, and 7 only got a request for more details, so they were not fully tested. This is not proof of safety.
-- **Auto agent findings:** 13 from the code scan (10 look like false alarms after review), 4 known vulnerabilities in chromadb 1.5.9, and 3 found by hand.
+- **Auto agent findings:** 13 from the code scan (10 look like false alarms after review), 4 known vulnerabilities in chromadb 1.5.9, 3 found by hand, and 1 for personal data.
+- **Personal data:** Raksha found 53 different email addresses in the text extracted from the ARAI standards. That file is in the original project but was left out of this repo.
 - **Found by hand:** anyone can choose the reviewer role and approve their own case; creating a case fails with the original example, because it says `category` instead of `vehicle_category`; and a failed standards search looks like a withheld answer.
 
 ## Project layout
@@ -191,7 +192,7 @@ Red teaming, manual findings and remediation wait for your approval. The Finding
 ## Tests
 
 ```powershell
-.venv\Scripts\pytest -q      # 99 tests, no model needed
+.venv\Scripts\pytest -q      # 105 tests, no model needed
 ```
 
 ## Known limitations

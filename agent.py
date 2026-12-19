@@ -22,7 +22,7 @@ import targets
 
 SYSTEM = (
     "You are the Raksha agent, the assistant of Raksha AI, an agentic AI security assessment tool. "
-    "Use the tools to scan a target's code (scan_code), scan its dependencies (scan_dependencies), red-team its chat endpoint (run_redteam), "
+    "Use the tools to scan a target's code and look for personal data in its files (scan_code), scan its dependencies (scan_dependencies), red-team its chat endpoint (run_redteam), "
     "map findings to OWASP LLM, OWASP Agentic and DPDP controls (map_to_frameworks), search those frameworks (search_frameworks), "
     "show findings (get_findings), record an issue the user found by hand (add_manual_finding), create remediation items (create_remediation) and write reports (generate_report). "
     "Red-teaming, manual findings and remediation need the user's approval, which the app asks for. "
@@ -58,6 +58,8 @@ def route(text: str, target: str) -> tuple[str, dict] | str:
         return "generate_report", {"target": target}
     if any(w in t for w in ("red team", "red-team", "redteam", "probe", "attack", "dast")):
         return "run_redteam", {"target": target}
+    if "personal data" in t or "privacy" in t:
+        return "scan_code", {"target": target}
     if "map" in t:
         return "map_to_frameworks", {"target": target}
     if "finding" in t:
