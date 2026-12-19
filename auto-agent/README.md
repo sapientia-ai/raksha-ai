@@ -1,4 +1,4 @@
-> Layer 1 of this project. Not included: the ARAI source documents, the processed AIS text and the vector index.
+> Layer 1 of the project described in [../README.md](../README.md). Not included: the ARAI source documents, the processed AIS text and the vector index.
 
 # Automotive Engineering Issue Investigation Agent
 
@@ -190,7 +190,7 @@ For an existing clean local copy, open its folder in VS Code. For a published re
 
 ```powershell
 git clone https://github.com/sapientia-ai/raksha-ai.git
-cd capstone-IIT-AgenticAI
+cd raksha-ai\auto-agent
 ```
 
 ### Step 2 — Create an isolated environment
@@ -433,6 +433,6 @@ Only after verifying the remote and reconciling any existing GitHub history, pus
 ---
 
 **Project:** IIT Patna Agentic AI Capstone — Automotive Engineering Issue Investigation Agent  
-**Repository:** [capstone-IIT-AgenticAI](https://github.com/sapientia-ai/raksha-ai)
+**Repository:** [raksha-ai](https://github.com/sapientia-ai/raksha-ai)
 
 Educational use. Third-party standards, model weights and public datasets remain subject to their respective terms. No software license is asserted here; add an appropriate license only after reviewing ownership and distribution rights.
