@@ -32,7 +32,7 @@
 <table>
   <tr><th>ID</th><th>Level</th><th>Finding</th><th>Risk</th><th>Residual</th><th>Status</th><th>Evidence</th><th>Controls</th></tr>
   {% for f in findings %}
-  <tr><td><code>{{ f.id }}</code></td><td>{{ f.level }}</td><td>{{ f.title }}<br><span class="muted">{{ f.rules | join("; ") }}</span></td>
+  <tr><td><code>{{ f.id }}</code></td><td>{{ f.level }}</td><td><b>{{ f.title }}</b><br>{{ f.meaning }}{% if f.reporter %} Recorded by hand by {{ f.reporter }}.{% endif %}<br><span class="muted">{{ f.rules | join("; ") }}</span></td>
       <td class="{{ f.band }}">{{ f.risk }} {{ f.band }}<br><span class="muted">L{{ f.likelihood }} × I{{ f.impact }}</span></td>
       <td>{{ f.residual if f.residual is not none else "–" }}</td><td>{{ f.status }}</td><td>{{ f.evidence }}</td><td>{{ f.controls }}</td></tr>
   {% endfor %}

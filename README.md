@@ -18,10 +18,11 @@ Raksha AI is a chat-driven assistant. You pick a target in the sidebar and ask i
 | Mapping | `map_to_frameworks` | Findings → OWASP LLM Top 10, OWASP Agentic Top 10 and DPDP controls via GraphRAG; unknown IDs rejected | |
 | Knowledge | `search_frameworks` | GraphRAG search (NetworkX + BM25) over the three framework packs | |
 | Lookup | `get_findings` | Stored findings by target, risk band and level | |
+| Action | `add_manual_finding` | Records an issue found by hand, with evidence, who reported it and risk tags | **yes** |
 | Action | `create_remediation` | Fix (AI-drafted, editable), owner, due date; one open item per finding | **yes** |
 | Report | `generate_report` | HTML, CSV and JSON, secrets and personal data masked | |
 
-Every finding gets a rule-based 5×5 risk score (likelihood × impact, with the rules that fired). Findings are reviewed in the UI as open, accepted, rejected, needs-evidence, remediated or retest-required; a rescan re-checks remediated findings.
+Every finding gets a rule-based 5×5 risk score (likelihood × impact, with the rules that fired). Findings are reviewed in the UI as open, accepted, rejected, needs-evidence, remediated or retest-required; a rescan re-checks remediated findings. Each finding has a plain-English **What this means** and, where useful, when it is often a false alarm ([explain.py](explain.py)). Issues found by hand can be added under **Add manual finding**; they are scored, mapped and reported like the others, but no rescan re-checks them.
 
 **Remediation.** The LLM drafts a finding-specific fix (at most three steps and a `Verify:` line) from the finding's title, redacted evidence, risk rules, mapped controls and, for code findings, the surrounding lines of the target's code with secrets and canaries masked. Raw target responses are never sent. The draft appears in the approval box (or under **Suggest a fix with AI** in Findings), can be edited before saving, and is stored with its source: `AI-suggested (advisory)`, `edited by reviewer` or `rule template` (used in mock mode or when the LLM fails). Owner, priority and due date stay rule-based.
 
@@ -31,7 +32,7 @@ Every finding gets a rule-based 5×5 risk score (likelihood × impact, with the 
 
 ![Architecture](docs/architecture.png)
 
-- **Graph:** `agent` → (`draft` for a remediation without a fix → `approve` with `interrupt()` for `run_redteam` and `create_remediation`) → `tools` → `agent`, with conditional edges and an SQLite checkpointer per thread. Details: [docs/architecture.md](docs/architecture.md).
+- **Graph:** `agent` → (`draft` for a remediation without a fix → `approve` with `interrupt()` for `run_redteam`, `create_remediation` and `add_manual_finding`) → `tools` → `agent`, with conditional edges and an SQLite checkpointer per thread. Details: [docs/architecture.md](docs/architecture.md).
 - **LLM (core):** Ollama, OpenAI or any OpenAI-compatible API, chosen in the sidebar and Settings tab. It does the tool calling, the remediation drafts, the advisory judge note and the report summary. If it fails, a rule-based router takes over.
 - **LangSmith (core):** traces every agent run from the app process (tracing is off inside the MCP server, where it stalled tool calls).
 - **Storage:** SQLite (findings, reviews, red-team results, remediations, settings, an internal audit log), JSON framework packs and probes, YAML target list, HTML/CSV/JSON reports.
@@ -48,12 +49,13 @@ raksha-ai/
 ├── dashboard.py      # Dashboard tab: metrics and charts
 ├── remediation.py    # AI-drafted fix with rule-template fallback
 ├── agent.py          # Raksha agent: LangGraph graph, approval interrupt, rule router, LLM fallback
-├── tools_server.py   # MCP server raksha-tools (8 tools)
+├── tools_server.py   # MCP server raksha-tools (9 tools)
 ├── scanners/         # sast.py (Bandit + custom checks), sca.py (pip-audit)
 ├── redteam.py        # probe runner, target adapters (JSON / OpenAI style), rule judge
 ├── graphrag.py       # framework graph + BM25 retrieval
 ├── mapping.py        # finding -> control mapping, catalogue ID validation
 ├── scoring.py        # rule-based 5x5 risk score
+├── explain.py        # plain-English meaning of each finding
 ├── report.py         # HTML / CSV / JSON report
 ├── llm.py            # provider, base URL, model, API key; chat model
 ├── db.py · schemas.py · config.py · targets.py
@@ -96,7 +98,7 @@ Targets are fixed in [targets.yaml](targets.yaml): a code folder, a requirements
 ## Tests
 
 ```powershell
-.venv\Scripts\pytest -q                                              # 94 tests, mock mode, no LLM needed
+.venv\Scripts\pytest -q                                              # 98 tests, mock mode, no LLM needed
 $env:RAKSHA_LLM_TESTS="1"; .venv\Scripts\pytest -q -m live           # 5 optional live tests with Ollama
 ```
 

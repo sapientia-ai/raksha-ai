@@ -3,6 +3,7 @@ import asyncio
 import json
 import uuid
 from pathlib import Path
+from typing import get_args
 
 import pandas as pd
 import streamlit as st
@@ -11,13 +12,14 @@ import agent
 import config
 import db
 import dashboard
+import explain
 import llm
 import remediation
 import report
 import scoring
 import targets
 import tools_server
-from schemas import Review, Status
+from schemas import Level, Review, Severity, Status
 
 st.set_page_config(page_title="Raksha AI", page_icon="🛡️", layout="wide")
 SLOW = {"run_redteam": "sending the probe set to the target and judging each reply", "generate_report": "building the report"}
@@ -96,7 +98,7 @@ with chat_tab:
             show_steps(m.get("steps"))
     if st.session_state.pending:
         with st.container(border=True):
-            st.warning("Approval required. Red teaming sends attack prompts to the live endpoint; remediation items are written to the register.")
+            st.warning("Approval required. Red teaming sends attack prompts to the live endpoint; remediation items and manual findings are saved in Raksha.")
             edited = None
             for c in st.session_state.pending["calls"]:
                 args = {k: v for k, v in c["args"].items() if k != "action"}
@@ -123,14 +125,20 @@ with findings_tab:
         for f in findings:
             r = scoring.score(f)
             rows.append({"id": f.id, "level": f.level, "risk": r.score, "band": r.band, "L": r.likelihood, "I": r.impact, "residual": r.residual,
-                         "status": f.status.value, "title": f.title, "controls": ", ".join(f.control_ids), "evidence": f.evidence, "tool": f.source_tool})
+                         "status": f.status.value, "title": f.title, "what this means": explain.text(f), "controls": ", ".join(f.control_ids), "evidence": f.evidence, "tool": f.source_tool})
         df = pd.DataFrame(rows).sort_values("risk", ascending=False)
         c1, c2 = st.columns(2)
         levels = c1.multiselect("Level", sorted(df.level.unique()), default=sorted(df.level.unique()))
         states = c2.multiselect("Status", sorted(df.status.unique()), default=sorted(df.status.unique()))
-        st.dataframe(df[df.level.isin(levels) & df.status.isin(states)], width="stretch", hide_index=True)
-        pick = st.selectbox("Review a finding", df.id)
+        st.dataframe(df[df.level.isin(levels) & df.status.isin(states)], width="stretch", hide_index=True,
+                     column_order=["id", "band", "title", "what this means", "status", "level", "risk", "L", "I", "residual", "controls", "evidence", "tool"])
+        names = dict(zip(df.id, df.title))
+        pick = st.selectbox("Review a finding", df.id, format_func=lambda i: f"{i}: {names[i]}")
         f = next(x for x in findings if x.id == pick)
+        means, alarm = explain.explain(f)
+        st.info(f"**What this means:** {means}" + (f"\n\n**Often a false alarm when** {alarm}" if alarm else "")
+                + (f"\n\nRecorded by hand by {f.reporter}." if f.reporter else ""))
+        st.write(f"**Evidence:** {f.evidence}")
         st.markdown("**Risk rules applied**")
         st.write("\n".join(f"- {x}" for x in scoring.score(f).rules))
         if f.reviews:
@@ -159,6 +167,22 @@ with findings_tab:
                 f"Created {out['id']}." if out["status"] == "created" else "An open remediation for this finding already exists.")
     else:
         st.info(f"No findings for {target} yet. Ask Raksha to scan or red-team it.")
+    with st.expander("Add manual finding"), st.form(f"manual-{target}", clear_on_submit=False):
+        title = st.text_input("Title")
+        a, b = st.columns(2)
+        level = a.selectbox("Where is it?", get_args(Level), index=get_args(Level).index("workflow"))
+        severity = b.selectbox("Severity", get_args(Severity), index=1)
+        meaning = st.text_area("What it means, in plain words")
+        evidence = st.text_area("Evidence (what you did and saw, file and line)")
+        tags = st.multiselect("Risk tags (used to map it to the frameworks)", tools_server.TAGS)
+        if st.form_submit_button("Save finding"):
+            try:
+                out = tools_server.record_manual(target, level, title, severity, evidence, tags, meaning, config.ACTOR)
+                if out["status"] == "created":
+                    st.rerun()
+                st.warning(f"{out['finding_id']} already records this title.")
+            except ValueError as e:
+                st.error(f"Not saved: {e}")
     st.divider()
     st.caption("Report: HTML, CSV and JSON with secrets and personal data masked. Advisory only.")
     if st.button("Download report", type="primary"):

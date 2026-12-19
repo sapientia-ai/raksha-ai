@@ -9,6 +9,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import config
 import db
+import explain
 import llm as llms
 import redteam
 import scoring
@@ -23,7 +24,7 @@ LIMITATIONS = [
     "Control mappings come from shared risk tags and need human confirmation. Most DPDP Rules apply from 13 May 2027.",
     "Only OWASP LLM Top 10, OWASP Agentic Top 10 and India DPDP are covered.",
 ]
-CSV_COLS = ["id", "level", "title", "severity", "likelihood", "impact", "risk", "band", "residual", "status", "controls", "evidence"]
+CSV_COLS = ["id", "level", "title", "severity", "likelihood", "impact", "risk", "band", "residual", "status", "controls", "evidence", "meaning", "source", "reporter"]
 
 
 # --- Summary ---
@@ -79,7 +80,7 @@ def build(conn, target: str, settings: dict | None = None) -> dict:
         r = scoring.score(f)
         rows.append({"id": f.id, "level": f.level, "title": mask(f.title), "severity": f.severity, "likelihood": r.likelihood,
                      "impact": r.impact, "risk": r.score, "band": r.band, "residual": r.residual, "status": f.status.value,
-                     "evidence": mask(f.evidence), "controls": ", ".join(f.control_ids), "rules": r.rules,
+                     "evidence": mask(f.evidence), "meaning": mask(explain.text(f)), "source": f.source_tool, "reporter": f.reporter, "controls": ", ".join(f.control_ids), "rules": r.rules,
                      "reviews": [{"ts": x.ts.strftime("%Y-%m-%d %H:%M"), "actor": x.actor, "status": x.status.value,
                                   "note": mask(x.note), "evidence": mask(x.evidence)} for x in f.reviews]})
     mappings: dict[str, list[dict]] = {}

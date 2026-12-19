@@ -31,7 +31,7 @@ class Framework(BaseModel):
 
 
 # --- Findings ---
-Level = Literal["code", "interface", "third_party"]
+Level = Literal["code", "interface", "third_party", "workflow"]
 Severity = Literal["low", "medium", "high", "critical"]
 
 
@@ -73,6 +73,8 @@ class Finding(BaseModel):
     severity: Severity
     evidence: str
     source_tool: str
+    meaning: str = ""
+    reporter: str = ""
     target: str | None = None
     risk_tags: list[str] = []
     confidence: float = Field(default=0.8, ge=0, le=1)

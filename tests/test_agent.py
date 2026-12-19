@@ -89,7 +89,7 @@ def test_approve_runs_tool():
 
 
 def test_sensitive_tools():
-    assert agent.SENSITIVE == {"run_redteam", "create_remediation"}
+    assert agent.SENSITIVE == {"run_redteam", "create_remediation", "add_manual_finding"}
 
 
 def test_injection_in_tool_output_does_not_steer_agent():
@@ -189,7 +189,7 @@ def test_scrub_removes_key_values(monkeypatch):
 def test_mcp_server_exposes_only_the_slim_tool_set():
     names = {t.name for t in asyncio.run(tools_server.mcp.list_tools())}
     assert names == {"scan_code", "scan_dependencies", "run_redteam", "map_to_frameworks", "search_frameworks",
-                     "get_findings", "create_remediation", "generate_report"}
+                     "get_findings", "create_remediation", "generate_report", "add_manual_finding"}
 
 
 def test_empty_llm_reply_after_tool_uses_rule_summary():

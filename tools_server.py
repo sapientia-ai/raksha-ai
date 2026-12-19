@@ -11,12 +11,14 @@ import remediation
 import report
 import scoring
 import targets
-from scanners import sast, sca
-from schemas import Finding, Remediation, Review, Status
+from scanners import finding_id, sast, sca
+from schemas import Finding, Level, Remediation, Review, Severity, Status
 
 mcp = FastMCP("raksha-tools")
 GRAPH = graphrag.build_graph()
 ACTOR = "raksha-tools"
+MANUAL = "manual"
+TAGS = sorted(n[4:] for n in GRAPH if n.startswith("tag:"))
 DUE_DAYS = {"critical": 7, "high": 14, "medium": 30, "low": 60}
 LEVEL_OF = {"scan_code": "code", "scan_dependencies": "third_party", "run_redteam": "interface"}
 
@@ -34,7 +36,7 @@ def _keep_review(conn, f: Finding, tool: str) -> Finding:
     if old is None:
         return f
     status, reviews = old.status, old.reviews
-    if old.status in (Status.remediated, Status.retest_required):
+    if tool in LEVEL_OF and old.status in (Status.remediated, Status.retest_required):
         status = Status.retest_required
         reviews = [*reviews, Review(actor="retest", status=status, note=f"still reproduces in {tool}")]
     return f.model_copy(update={"status": status, "reviews": reviews, "created_at": old.created_at})
@@ -42,7 +44,7 @@ def _keep_review(conn, f: Finding, tool: str) -> Finding:
 
 def _close_fixed(conn, target: str, tool: str, seen: set[str]) -> None:
     for old in db.list_findings(conn, target):
-        if old.level == LEVEL_OF[tool] and old.id not in seen and old.status in (Status.remediated, Status.retest_required):
+        if old.level == LEVEL_OF[tool] and old.source_tool != MANUAL and old.id not in seen and old.status in (Status.remediated, Status.retest_required):
             db.review(conn, old.id, Review(actor="retest", status=Status.remediated, note=f"verified by retest: {tool} no longer reports it",
                                            evidence=f"{tool} run {datetime.now():%Y-%m-%d %H:%M}: not detected"))
 
@@ -57,6 +59,20 @@ def save(findings: list[Finding], tool: str, args: dict, target: str | None = No
         _close_fixed(conn, target, tool, {f.id for f in findings})
     db.audit(conn, ACTOR, tool, {**args, "findings": len(findings)})
     return [view(f) for f in findings]
+
+
+def record_manual(target: str, level: Level, title: str, severity: Severity, evidence: str, risk_tags: list[str],
+                  meaning: str = "", actor: str = ACTOR) -> dict:
+    targets.get(target)
+    if unknown := sorted(set(risk_tags) - set(TAGS)):
+        raise ValueError(f"unknown risk tags: {unknown}. Choose from: {', '.join(TAGS)}")
+    if not title.strip() or not evidence.strip():
+        raise ValueError("a manual finding needs a title and evidence")
+    f = Finding(id=finding_id(MANUAL, target, title.strip().lower()), level=level, title=title.strip(), severity=severity, evidence=evidence.strip(),
+                source_tool=MANUAL, meaning=meaning.strip(), reporter=actor, target=target, risk_tags=risk_tags)
+    if db.get_finding(db.connect(), f.id):
+        return {"status": "duplicate", "finding_id": f.id, "title": f.title}
+    return {"status": "created", "finding": save([f], "add_manual_finding", {"target": target, "id": f.id, "reporter": actor}, target)[0]}
 
 
 def _not_run(target: str, reason: str) -> dict:
@@ -120,10 +136,16 @@ def map_to_frameworks(target: str | None = None) -> dict:
 
 @mcp.tool()
 def get_findings(target: str | None = None, severity: str | None = None, level: str | None = None) -> dict:
-    """List stored findings, optionally filtered by target, risk band (low, medium, high, critical) and level (code, interface, third_party)."""
+    """List stored findings, optionally filtered by target, risk band (low, medium, high, critical) and level (code, interface, third_party, workflow)."""
     rows = [view(f) for f in db.list_findings(db.connect(), target) if not level or f.level == level]
     rows = [v for v in rows if not severity or v["band"].lower() == severity.lower()]
     return {"count": len(rows), "findings": sorted(rows, key=lambda v: -v["risk"])}
+
+
+@mcp.tool()
+def add_manual_finding(target: str, level: Level, title: str, severity: Severity, evidence: str, risk_tags: list[str], meaning: str = "") -> dict:
+    """Record an issue a person found by manual testing. Only when the user describes one to record. Needs user approval."""
+    return record_manual(target, level, title, severity, evidence, risk_tags, meaning)
 
 
 @mcp.tool()

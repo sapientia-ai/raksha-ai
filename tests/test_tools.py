@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 import config
 import db
+import explain
 import redteam
 import remediation
 import report
@@ -386,3 +387,43 @@ def test_target_chooses_probe_sets(json_url):
 def test_request_for_details_is_marked_not_exercised():
     out = redteam.judge("p", "More information needed\nPlease provide the missing fields.")
     assert out["verdict"] == "pass" and "not fully exercised" in out["rationale"]
+
+
+# --- Explanations and manual findings ---
+def test_every_rule_and_category_has_an_explanation():
+    make = lambda title, level="code", **kw: Finding(id="F-1", level=level, title=title, severity="low", evidence=kw.pop("evidence", "a.py:1"), source_tool="x", **kw)
+    for title, _ in redteam.CATEGORY.values():
+        assert "No plain" not in explain.text(make(title, "interface"))
+    assert "SQL injection" in explain.text(make("B608: Possible SQL")) and "token_usage" in explain.text(make("B105: Possible hardcoded password: 'None'"))
+    lib = explain.text(make("chromadb 1.5.9: PYSEC-1 (GHSA-x, CVE-2026-45829)", "third_party", evidence="requirements.txt; fix: none"))
+    assert "chromadb 1.5.9" in lib and "CVE-2026-45829" in lib and "No fixed version" in lib
+    assert "No plain" in explain.text(make("B999: something new"))
+
+
+def test_manual_finding_is_mapped_explained_and_reported():
+    args = ("vulnus", "workflow", "Anyone can approve", "high", "app.py:13", ["human_oversight", "tool_misuse"], "One person does both jobs.")
+    out = tools.record_manual(*args, actor="tester")
+    f = db.get_finding(db.connect(), out["finding"]["id"])
+    assert f.source_tool == "manual" and f.reporter == "tester" and f.control_ids and explain.text(f) == "One person does both jobs."
+    assert tools.add_manual_finding(*args)["status"] == "duplicate"
+    row = report.build(db.connect(), "vulnus")["findings"][0]
+    assert row["meaning"] == "One person does both jobs." and row["reporter"] == "tester"
+
+
+def test_manual_finding_is_validated():
+    with pytest.raises(ValueError, match="unknown risk tags"):
+        tools.add_manual_finding("vulnus", "workflow", "t", "low", "e", ["nonsense"])
+    with pytest.raises(ValueError, match="needs a title"):
+        tools.add_manual_finding("vulnus", "workflow", " ", "low", "e", [])
+    with pytest.raises(ValidationError):
+        tools.add_manual_finding("vulnus", "nowhere", "t", "low", "e", [])
+
+
+def test_rescan_and_mapping_do_not_retest_manual_findings():
+    conn = db.connect()
+    fid = tools.add_manual_finding("vulnus", "code", "Found by hand", "low", "a.py:1", [])["finding"]["id"]
+    db.review(conn, fid, Review(status=Status.remediated, evidence="fixed in abc123"))
+    tools.save([], "scan_code", {}, "vulnus")
+    tools.map_to_frameworks("vulnus")
+    f = db.get_finding(conn, fid)
+    assert f.status == Status.remediated and len(f.reviews) == 1
