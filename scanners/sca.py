@@ -25,12 +25,17 @@ def _audit(pinned: list[str]) -> dict:
     return json.loads(out.stdout)
 
 
+def read_requirements(path: Path) -> str:
+    raw = path.read_bytes()
+    return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+
+
 # --- Scan ---
 def scan(t: Target) -> tuple[list[Finding], dict]:
     req = workspace_path(t.requirements_path)
     if not req.is_file():
         raise ValueError(f"file not found: {t.requirements_path}")
-    lines = [l.strip() for l in req.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    lines = [l.strip() for l in read_requirements(req).splitlines() if l.strip() and not l.startswith("#")]
     pinned = [l for l in lines if "==" in l]
     meta = {"file": rel(req), "source": LIVE, "notes": [f"not pinned, skipped: {l}" for l in lines if "==" not in l]}
     if not pinned:

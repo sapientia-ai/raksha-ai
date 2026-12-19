@@ -19,3 +19,4 @@ jinja2
 pytest
 # optional: remember API keys in the OS keyring
 keyring
+fastapi  # tests for the demo adapter

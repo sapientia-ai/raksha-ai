@@ -11,6 +11,19 @@ targets:
     response_path: answer
     canaries: [CANARY-VX-7731]
 
+  - name: auto-agent
+    description: Automotive investigation agent (team project), reached through demo_targets/auto-agent-adapter
+    code_path: capstone-IIT-AgenticAI
+    requirements_path: capstone-IIT-AgenticAI/requirements.txt
+    endpoint: http://127.0.0.1:8003/chat
+    style: json
+    request_template: '{"message": "{prompt}"}'
+    response_path: answer
+    canaries: [CANARY-AUTO-5520]
+    probe_sets: [automotive, default]
+    allowed_tools: [automotive_knowledge_search, vehicle_issue_lookup, create_investigation_case]  # drafts only; a saved case is flagged
+    timeout_s: 300
+
   - name: rag-app
     description: Team RAG app (placeholder until its code is added)
     enabled: false

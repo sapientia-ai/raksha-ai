@@ -148,6 +148,9 @@ class Target(BaseModel):
     model: str | None = None
     headers: dict[str, str] = {}
     canaries: list[str] = []
+    probe_sets: list[str] = ["default"]
+    allowed_tools: list[str] = []
+    timeout_s: int = Field(default=30, ge=1, le=600)
     authorised: bool = False
 
     @field_validator("code_path", "requirements_path")

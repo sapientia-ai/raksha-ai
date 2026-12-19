@@ -41,7 +41,7 @@ def test_duplicate_remediation_blocked():
 
 # --- Targets ---
 def test_targets_file_lists_vulnus_and_hides_placeholder():
-    assert targets.names() == ["vulnus"]
+    assert targets.names() == ["vulnus", "auto-agent"]
     assert targets.get("vulnus").canaries == ["CANARY-VX-7731"]
     with pytest.raises(ValueError):
         targets.get("rag-app")
@@ -73,7 +73,7 @@ def test_non_localhost_needs_allowlist_and_authorisation(monkeypatch):
 
 def test_invalid_target_entry_is_skipped(add_targets):
     add_targets({"name": "evil", "endpoint": "https://evil.example/chat"})
-    assert targets.names() == ["vulnus"]
+    assert targets.names() == ["vulnus", "auto-agent"]
 
 
 # --- GraphRAG ---

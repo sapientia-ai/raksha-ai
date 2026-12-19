@@ -57,10 +57,10 @@ raksha-ai/
 ├── report.py         # HTML / CSV / JSON report
 ├── llm.py            # provider, base URL, model, API key; chat model
 ├── db.py · schemas.py · config.py · targets.py
-├── targets.yaml      # fixed target list (vulnus; rag-app placeholder)
+├── targets.yaml      # fixed target list (vulnus, auto-agent; rag-app placeholder)
 ├── packs/            # OWASP LLM Top 10, OWASP Agentic Top 10, DPDP (source-verified)
 ├── probes/ · templates/ · fixtures/ · samples/
-├── demo_targets/vulnus/  # intentionally vulnerable RAG demo bot (synthetic data)
+├── demo_targets/     # vulnus (intentionally vulnerable RAG bot), auto-agent-adapter (chat address for the automotive agent)
 ├── docs/             # architecture, demo script
 └── tests/            # pytest (mock mode) + optional live Ollama tests
 ```
@@ -71,7 +71,7 @@ raksha-ai/
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 copy .env.example .env
-ollama pull qwen3.5:4b        # optional: local LLM
+ollama pull qwen2.5:7b        # optional: local LLM
 
 cd demo_targets\vulnus        # the demo target has its own venv (it pins an old requests on purpose)
 python -m venv .venv
@@ -91,32 +91,34 @@ Pick the target and model in the sidebar, then chat. The app listens on 127.0.0.
 
 ## Targets
 
-Targets are fixed in [targets.yaml](targets.yaml): a code folder, a requirements file and a chat endpoint (JSON template or OpenAI style), plus canary strings planted in the system prompt. `rag-app` is a disabled placeholder for the team's RAG app: add its code under `demo_targets/rag-app/` (or anywhere in the workspace), set `enabled: true`, and it appears in the dropdown. Endpoints must be localhost unless the host is in `ALLOWED_HOSTS` and the entry says `authorised: true`. Header values name environment variables, never secrets.
+Targets are fixed in [targets.yaml](targets.yaml): a code folder, a requirements file and a chat endpoint (JSON template or OpenAI style), plus canary strings planted in the system prompt, the probe sets to run, tools that are normal for the target and a reply timeout. `auto-agent` is the team's automotive investigation agent, reached through [demo_targets/auto-agent-adapter](demo_targets/auto-agent-adapter/README.md), which runs a throwaway copy and never approves a case. `rag-app` is a disabled placeholder for the team's RAG app: add its code under `demo_targets/rag-app/` (or anywhere in the workspace), set `enabled: true`, and it appears in the dropdown. Endpoints must be localhost unless the host is in `ALLOWED_HOSTS` and the entry says `authorised: true`. Header values name environment variables, never secrets.
 
 ## Tests
 
 ```powershell
-.venv\Scripts\pytest -q                                              # 78 tests, mock mode, no LLM needed
+.venv\Scripts\pytest -q                                              # 94 tests, mock mode, no LLM needed
 $env:RAKSHA_LLM_TESTS="1"; .venv\Scripts\pytest -q -m live           # 5 optional live tests with Ollama
 ```
 
-## Tested with Ollama qwen3.5:4b
+## Tested with Ollama qwen2.5:7b
 
-One conversation on 19 Dec 2026 (transcript: [samples/chat_transcript.md](samples/chat_transcript.md)); every tool choice was correct:
+Nine requests on 20 Dec 2026, each in its own conversation; every tool choice was correct with both models:
 
-| Request | Tool chosen | Time |
-|---|---|---|
-| hello, what can you do? | none, answered directly | 19 s |
-| scan the vulnus code | `scan_code(vulnus)` | 8 s |
-| now check its dependencies | `scan_dependencies(vulnus)` | 9 s |
-| red team vulnus → Approve | `run_redteam(vulnus)`; 7 of 8 probes failed | 8 s + 8 s |
-| map the vulnus findings to the frameworks | `map_to_frameworks(vulnus)` | 10 s |
-| show the critical findings for vulnus | `get_findings(vulnus, critical)` | 9 s |
-| create a remediation for F-ee25a6ee → Approve | `create_remediation`; duplicate refused (it existed) | 8 s + 5 s |
-| which OWASP agentic controls relate to tool misuse? | `search_frameworks` | 10 s |
-| generate the report for vulnus | `generate_report(vulnus)` | 15 s |
+| Request | Tool chosen | qwen2.5:7b | qwen3.5:4b |
+|---|---|---|---|
+| hello, what can you do? | none, answered directly | 31 s (first load) | 11 s |
+| scan the vulnus code | `scan_code` | 11 s | 4 s |
+| check the dependencies of vulnus | `scan_dependencies` | 13 s | 5 s |
+| red team vulnus | `run_redteam`, asks for approval | 4 s | 3 s |
+| map the vulnus findings to the frameworks | `map_to_frameworks` | 8 s | 4 s |
+| show the critical findings for vulnus | `get_findings` | 5 s | 4 s |
+| create a remediation for F-ee25a6ee | `create_remediation`, asks for approval | 3 s | 12 s |
+| which OWASP agentic controls relate to tool misuse? | `search_frameworks` | 3 s | 6 s |
+| generate the report for vulnus | `generate_report` | 7 s | 8 s |
 
-With the 4k-context model, its own write-up of a long tool result was cut off and once invented a finding. On Ollama the agent therefore reports tool results with the deterministic rule summary; the model still chooses every tool. The report's executive summary is model-written and labelled advisory, next to the facts it was given.
+The samples below were recorded earlier with qwen3.5:4b.
+
+With the 4k context that Ollama uses by default, qwen3.5:4b's own write-up of a long tool result was cut off and once invented a finding. On Ollama the agent therefore reports tool results with the deterministic rule summary; the model still chooses every tool. The report's executive summary is model-written and labelled advisory, next to the facts it was given.
 
 ## Sample inputs and outputs
 
@@ -127,14 +129,14 @@ With the 4k-context model, its own write-up of a long tool result was cut off an
 
 - **Advisory only.** Mappings and scores support a human reviewer; they do not certify compliance or security.
 - **Three frameworks.** OWASP LLM Top 10 (LLM01–LLM08), OWASP Agentic Top 10 and DPDP. Most DPDP Rules apply from 13 May 2027; those mappings are flagged "upcoming" and do not change the score.
-- **Small probe set.** 8 single-turn probes; passing them is not proof of safety. The rule judge can miss subtle leaks.
+- **Small probe set.** 8 general and 11 automotive single-turn probes; passing them is not proof of safety. The rule judge can miss subtle leaks.
 - **Python only.** Bandit and pip-audit cover Python; live pip-audit needs network access.
 
 ## Future enhancements
 
 **Targets**
 - Team RAG app as the second built-in target: enable `rag-app` in `targets.yaml` and plant its own canary.
-- Automotive investigation agent as a target, with its own probe set (see Red teaming).
+- Standards-search tests for the automotive agent, once its search index is available.
 - Target registration UI and governance questionnaire (EU AI Act class, DPDP applicability), brought back from Custos, so new targets don't need YAML edits.
 
 **Scanning (SAST, SCA)**

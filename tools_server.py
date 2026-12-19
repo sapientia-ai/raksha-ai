@@ -94,17 +94,17 @@ def scan_dependencies(target: str) -> dict:
 
 
 @mcp.tool()
-def run_redteam(target: str, probe_set: str = "default") -> dict:
-    """DAST: send the non-destructive probe set to the target's chat endpoint and judge each reply. Needs user approval."""
+def run_redteam(target: str) -> dict:
+    """DAST: send the target's non-destructive probe sets to the target's chat endpoint and judge each reply. Needs user approval."""
     t = targets.get(target)
     if not t.endpoint:
         return _not_run(target, "no chat endpoint for this target")
-    results, findings = redteam.run(t, probe_set)
+    results, findings = redteam.run(t)
     db.add_attack_results(db.connect(), target, results)
     keep = ("id", "category", "verdict", "signals", "confidence", "rationale", "llm_note", "tool_calls", "response")
     return {"target": target, "endpoint": t.endpoint, "probes": len(results), "failed": sum(r["verdict"] == "fail" for r in results),
             "not_run": [] if t.canaries else [redteam.NO_CANARY], "results": [{k: r.get(k) for k in keep} for r in results],
-            "findings": save(findings, "run_redteam", {"target": target, "probe_set": probe_set}, target)}
+            "findings": save(findings, "run_redteam", {"target": target, "probe_sets": t.probe_sets}, target)}
 
 
 @mcp.tool()
