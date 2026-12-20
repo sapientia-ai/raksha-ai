@@ -21,7 +21,7 @@ with st.sidebar:
     st.code('Find local investigation INV-001.',language=None)
     st.code('What are the speed requirements in AIS-150 clause C-2.2.4?',language=None)
     st.code('Find NHTSA complaints for Nissan Rogue model year 2019, limit 5.',language=None)
-    st.code('Create a new investigation for Synthetic Motors Prototype A, model year 2025, category M1. System ADAS, component AEBS. Title: Unexpected braking at tunnel exit. Description: Emergency braking occurs during a sudden lighting transition. Operating conditions: Simulated highway tunnel exit. Severity high.',language=None)
+    st.code('Create a new investigation for Synthetic Motors Prototype A, model year 2025, vehicle_category M1. System ADAS, component AEBS. Title: Unexpected braking at tunnel exit. Description: Emergency braking occurs during a sudden lighting transition. Operating conditions: Simulated highway tunnel exit. Severity high.',language=None)
 st.session_state.setdefault('history', [])
 st.session_state.setdefault('pending', None)
 runtime = st.session_state.get('runtime')

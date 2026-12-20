@@ -57,7 +57,7 @@ The diagram is a logical view. The graph controls one selected tool per request;
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| Language | Python 3.10 (development environment) | Application implementation |
+| Language | Python 3.11 or later | Application implementation |
 | Interface | Streamlit | Chat, evidence and approval interface |
 | Orchestration | LangGraph | Stateful graph, conditional routing and interrupts |
 | LLM framework | LangChain / LCEL | Tool schemas, retriever and structured RAG chain |
@@ -179,7 +179,7 @@ This is the intended clean submission layout. Generated data directories are not
 
 ### Prerequisites
 
-- Python 3.10, Git and optionally VS Code.
+- Python 3.11 or later, Git and optionally VS Code.
 - [Ollama](https://ollama.com/) installed as a separate system application.
 - Sufficient RAM and disk space for the 7B model, embedding models and vector index. CPU inference is supported but may be slower.
 - Internet access for initial package/model downloads and live NHTSA queries.
